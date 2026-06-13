@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maths Financières — Marketing EPHEC</title>
+<script>
+MathJax = { tex: { inlineMath: [['$','$']] }, options: { skipHtmlTags: ['script','noscript','style','textarea'] } };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue:#2563eb;--purple:#7c3aed;--green:#059669;--amber:#b45309;--rose:#e11d48;
+  --bg:#f1f5f9;--card:#fff;--text:#1e293b;--muted:#64748b;--border:#e2e8f0;
+}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.75;font-size:15px}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:200;background:var(--blue);color:#fff;
+  display:flex;align-items:center;padding:0 24px;height:58px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+nav .logo{font-size:1.5rem;margin-right:12px}
+nav h1{font-size:1.05rem;font-weight:700;line-height:1.2}
+nav .sub{font-size:.75rem;opacity:.75}
+
+.layout{display:flex;padding-top:58px;min-height:100vh}
+.sidebar{width:255px;flex-shrink:0;background:#fff;border-right:1px solid var(--border);
+  position:sticky;top:58px;height:calc(100vh - 58px);overflow-y:auto;padding:12px 0}
+.sidebar .grp{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;
+  color:var(--muted);padding:14px 18px 4px}
+.sidebar a{display:flex;align-items:center;gap:9px;padding:9px 18px;text-decoration:none;
+  color:var(--text);font-size:.88rem;border-left:3px solid transparent;transition:all .12s}
+.sidebar a:hover{background:#f0f7ff;color:var(--blue)}
+.sidebar a.active{background:#eff6ff;color:var(--blue);border-left-color:var(--blue);font-weight:600}
+
+main{flex:1;padding:28px 32px;max-width:900px}
+section{display:none}
+section.active{display:block}
+section>h2{font-size:1.5rem;font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:10px}
+.lead{color:var(--muted);margin-bottom:22px;font-size:.97rem}
+
+.card{background:#fff;border-radius:12px;padding:22px 24px;box-shadow:0 1px 3px rgba(0,0,0,.08);margin-bottom:18px}
+.card h3{font-size:1.05rem;font-weight:700;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+
+/* CONCEPT BOX — plain language first */
+.concept{background:#fdf4ff;border-left:5px solid #a855f7;padding:14px 18px;border-radius:0 10px 10px 0;margin-bottom:14px}
+.concept .ctitle{font-weight:700;color:#7c3aed;margin-bottom:6px;font-size:.95rem}
+
+/* ANALOGY */
+.analogy{background:#fef9c3;border-left:5px solid #eab308;padding:13px 17px;border-radius:0 10px 10px 0;margin-bottom:12px}
+.analogy .atitle{font-weight:700;color:#854d0e;margin-bottom:5px}
+
+/* FORMULA */
+.fbox{border-radius:8px;padding:13px 18px;margin:10px 0;font-size:.97rem}
+.fbox.blue{background:#eff6ff;border:1.5px solid #bfdbfe}
+.fbox.green{background:#ecfdf5;border:1.5px solid #6ee7b7}
+.fbox.amber{background:#fffbeb;border:1.5px solid #fcd34d}
+.fbox.purple{background:#f5f3ff;border:1.5px solid #c4b5fd}
+.fbox.rose{background:#fff1f2;border:1.5px solid #fda4af}
+.fbox-title{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:4px}
+
+/* STEP BY STEP */
+.steps-box{background:#f8fafc;border:1.5px solid var(--border);border-radius:10px;padding:16px 18px;margin:12px 0}
+.steps-box .sb-title{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.step{display:flex;gap:12px;margin-bottom:10px;align-items:flex-start}
+.snum{background:var(--blue);color:#fff;border-radius:50%;width:26px;height:26px;min-width:26px;
+  display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:700;margin-top:1px}
+
+/* WORKED EXAMPLE */
+.worked{background:#f0fdf4;border:1.5px solid #86efac;border-radius:10px;padding:15px 18px;margin:12px 0}
+.worked .wtitle{font-weight:700;color:#166534;margin-bottom:8px;font-size:.95rem}
+.worked p,.worked li{margin-bottom:4px}
+.worked .wans{font-weight:700;color:#15803d;font-size:1rem}
+
+/* ATTENTION */
+.alert{border-radius:8px;padding:12px 15px;margin:10px 0;font-size:.88rem}
+.alert.warn{background:#fefce8;border:1.5px solid #fde047}
+.alert.danger{background:#fff1f2;border:1.5px solid #fda4af}
+.alert.info{background:#f0f9ff;border:1.5px solid #bae6fd}
+.alert.success{background:#f0fdf4;border:1.5px solid #86efac}
+
+/* SCHEMA / VISUAL */
+.schema{display:flex;align-items:center;justify-content:center;gap:0;margin:14px 0;flex-wrap:wrap}
+.schema-box{background:#eff6ff;border:2px solid #bfdbfe;border-radius:8px;padding:10px 16px;text-align:center;min-width:90px}
+.schema-box .sl{font-size:.72rem;color:var(--muted);display:block}
+.schema-box .sv{font-weight:700;font-size:1rem}
+.schema-arr{font-size:1.4rem;color:var(--muted);padding:0 6px}
+.schema-plus{background:#fef3c7;border-color:#fcd34d}
+.schema-eq{background:#ecfdf5;border-color:#6ee7b7}
+
+/* LEGEND */
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.badge{display:inline-block;padding:1px 8px;border-radius:999px;font-size:.73rem;font-weight:700}
+.badge.blue{background:#dbeafe;color:#1d4ed8}
+.badge.green{background:#d1fae5;color:#065f46}
+.badge.amber{background:#fef3c7;color:#92400e}
+.badge.purple{background:#ede9fe;color:#5b21b6}
+.badge.rose{background:#ffe4e6;color:#9f1239}
+.li{display:flex;align-items:center;gap:6px;font-size:.82rem;color:var(--muted)}
+
+/* COMPARISON TABLE */
+.ctable{width:100%;border-collapse:collapse;margin:12px 0;font-size:.88rem}
+.ctable th{background:#eff6ff;padding:8px 12px;text-align:left;font-weight:700;border:1px solid #bfdbfe}
+.ctable td{padding:8px 12px;border:1px solid var(--border)}
+.ctable tr:nth-child(even){background:#f8fafc}
+
+/* CALC */
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:14px}
+.fg{display:flex;flex-direction:column;gap:4px}
+.fg label{font-size:.78rem;font-weight:600;color:var(--muted)}
+.fg input,.fg select{border:1.5px solid var(--border);border-radius:7px;padding:8px 11px;font-size:.93rem;transition:border .12s;width:100%}
+.fg input:focus,.fg select:focus{outline:none;border-color:var(--blue)}
+.btn{padding:9px 20px;border:none;border-radius:8px;cursor:pointer;font-weight:600;font-size:.9rem;transition:opacity .12s}
+.btn:hover{opacity:.85}
+.btn.blue{background:var(--blue);color:#fff}
+.btn.green{background:var(--green);color:#fff}
+.btn.amber{background:var(--amber);color:#fff}
+.btn.purple{background:var(--purple);color:#fff}
+.btn.rose{background:var(--rose);color:#fff}
+.rbox{background:#f0f9ff;border:1.5px solid #bae6fd;border-radius:8px;padding:13px 16px;margin-top:12px;display:none}
+.rbox.show{display:block}
+.rval{font-size:1.15rem;font-weight:700;color:var(--blue)}
+
+/* EXERCISES */
+.xcard{border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:12px}
+.xhead{background:#f8fafc;padding:11px 16px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:.9rem}
+.xhead:hover{background:#f0f4f8}
+.xbody{padding:16px;border-top:1px solid var(--border);display:none}
+.sol-btn{margin-top:12px;padding:7px 14px;background:#f0fdf4;border:1.5px solid #86efac;border-radius:6px;cursor:pointer;font-size:.83rem;color:#166534;font-weight:600}
+.sol{display:none;margin-top:10px;background:#f0fdf4;border-radius:8px;padding:13px;font-size:.88rem;line-height:1.7}
+.sol.show{display:block}
+.sol .sol-step{margin-bottom:6px}
+
+/* HOME */
+.home-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;margin:20px 0}
+.hcard{background:#fff;border-radius:12px;padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.08);cursor:pointer;transition:transform .12s,box-shadow .12s}
+.hcard:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.hcard .icon{font-size:2rem;margin-bottom:8px}
+.hcard h3{font-size:.95rem;font-weight:700;margin-bottom:4px}
+.hcard p{font-size:.8rem;color:var(--muted)}
+
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+
+@media(max-width:768px){
+  .sidebar{display:none}
+  main{padding:14px}
+  .g2,.calc-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="logo">📐</span>
+  <div>
+    <h1>Maths Financières — Marketing</h1>
+    <div class="sub">EPHEC · Statistique et Mathématiques Financières</div>
+  </div>
+</nav>
+
+<div class="layout">
+<aside class="sidebar">
+  <div class="grp">Navigation</div>
+  <a href="#" onclick="show('accueil')" id="nav-accueil" class="active">🏠 Accueil</a>
+  <div class="grp">Pourcentages & Indices</div>
+  <a href="#" onclick="show('benefice')" id="nav-benefice">💰 Bénéfice & Marges</a>
+  <a href="#" onclick="show('tva')" id="nav-tva">🧾 TVA</a>
+  <a href="#" onclick="show('indices')" id="nav-indices">📈 Indices</a>
+  <div class="grp">Mathématiques financières</div>
+  <a href="#" onclick="show('is')" id="nav-is">📊 Intérêts simples</a>
+  <a href="#" onclick="show('ic')" id="nav-ic">🔄 Intérêts composés</a>
+  <a href="#" onclick="show('ar')" id="nav-ar">🏦 Annuités — Remboursement</a>
+  <a href="#" onclick="show('ap')" id="nav-ap">💹 Annuités — Placement</a>
+</aside>
+
+<main>
+
+<!-- ===== ACCUEIL ===== -->
+<section id="accueil" class="active">
+  <h2>📐 Bienvenue !</h2>
+  <p class="lead">Ce site t'aide à comprendre les maths de ton cours de <strong>Statistique et Mathématiques Financières</strong> (EPHEC Marketing). Chaque concept est expliqué simplement, avec des exemples concrets, avant qu'on t'explique la formule.</p>
+  <div class="home-grid">
+    <div class="hcard" style="border-top:4px solid var(--blue)" onclick="show('benefice')"><div class="icon">💰</div><h3>Bénéfice & Marges</h3><p>Comprendre ce que rapporte une vente et comment calculer la marge</p></div>
+    <div class="hcard" style="border-top:4px solid var(--blue)" onclick="show('tva')"><div class="icon">🧾</div><h3>TVA</h3><p>Comprendre la taxe et convertir prix HT ↔ TTC</p></div>
+    <div class="hcard" style="border-top:4px solid var(--purple)" onclick="show('indices')"><div class="icon">📈</div><h3>Indices</h3><p>Mesurer une évolution réelle en tenant compte de l'inflation</p></div>
+    <div class="hcard" style="border-top:4px solid var(--green)" onclick="show('is')"><div class="icon">📊</div><h3>Intérêts simples</h3><p>Calculer ce que rapporte ou coûte un placement ou un prêt court terme</p></div>
+    <div class="hcard" style="border-top:4px solid var(--amber)" onclick="show('ic')"><div class="icon">🔄</div><h3>Intérêts composés</h3><p>L'effet boule de neige des intérêts qui s'accumulent</p></div>
+    <div class="hcard" style="border-top:4px solid var(--rose)" onclick="show('ar')"><div class="icon">🏦</div><h3>Annuités — Remboursement</h3><p>Calculer les mensualités d'un emprunt ou crédit</p></div>
+    <div class="hcard" style="border-top:4px solid var(--rose)" onclick="show('ap')"><div class="icon">💹</div><h3>Annuités — Placement</h3><p>Épargner chaque mois pour atteindre un capital futur</p></div>
+  </div>
+  <div class="card" style="background:#fef9c3;border:1.5px solid #fde047">
+    <h3 style="border:none;padding:0">💡 Comment utiliser ce site ?</h3>
+    <div style="margin-top:10px">
+      <div class="step"><div class="snum">1</div><div>Clique sur un chapitre dans le menu à gauche.</div></div>
+      <div class="step"><div class="snum">2</div><div>Lis l'explication en langage simple — comprends d'abord <em>le sens</em>, pas encore la formule.</div></div>
+      <div class="step"><div class="snum">3</div><div>Lis l'exemple chiffré étape par étape.</div></div>
+      <div class="step"><div class="snum">4</div><div>Utilise le <strong>calculateur</strong> pour vérifier tes propres calculs.</div></div>
+      <div class="step"><div class="snum">5</div><div>Entraîne-toi avec les exercices et lis les solutions détaillées.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BÉNÉFICE & MARGES ===== -->
+<section id="benefice">
+  <h2><span style="color:var(--blue)">💰</span> Bénéfice & Marges bénéficiaires</h2>
+  <p class="lead">C'est le chapitre central du marketing : comprendre combien on gagne quand on vend quelque chose.</p>
+
+  <div class="card">
+    <h3>C'est quoi le bénéfice ? — En langage simple</h3>
+    <div class="concept">
+      <div class="ctitle">🧠 Le principe</div>
+      <p>Quand tu achètes quelque chose pour le revendre, tu paies un certain prix (le <strong>prix d'achat = PA</strong>). Ensuite tu le vends plus cher (le <strong>prix de vente = PV</strong>). La différence entre ce que tu reçois et ce que tu as payé, c'est ton <strong>bénéfice (B)</strong>.</p>
+    </div>
+    <div class="analogy">
+      <div class="atitle">🛒 Analogie du quotidien</div>
+      <p>Tu achètes un sandwich 2 € à la boulangerie. Tu le revends 3 € à un ami. Tu gagnes 1 €. Ce 1 € = ton bénéfice.</p>
+    </div>
+    <div class="schema">
+      <div class="schema-box"><span class="sl">Prix d'achat</span><span class="sv">PA</span></div>
+      <div class="schema-arr">+</div>
+      <div class="schema-box schema-plus"><span class="sl">Bénéfice</span><span class="sv">B</span></div>
+      <div class="schema-arr">=</div>
+      <div class="schema-box schema-eq"><span class="sl">Prix de vente</span><span class="sv">PV</span></div>
+    </div>
+    <div class="fbox-title">Formule</div>
+    <div class="fbox blue">$$PV = PA + B \qquad \Longrightarrow \qquad B = PV - PA$$</div>
+    <div class="alert warn" style="margin-top:10px"><strong>⚠️ Important :</strong> Sauf indication contraire, PA et PV sont toujours des prix <strong>HTVA</strong> (hors taxe). On n'intègre la TVA qu'à la toute fin pour trouver le prix affiché au client.</div>
+  </div>
+
+  <div class="card">
+    <h3>C'est quoi la marge bénéficiaire ? — En langage simple</h3>
+    <div class="concept">
+      <div class="ctitle">🧠 Le principe</div>
+      <p>Le bénéfice en euros dit combien tu gagnes, mais il ne dit pas <em>si c'est beaucoup ou peu</em>. La <strong>marge bénéficiaire</strong> exprime ce bénéfice <strong>en pourcentage</strong> d'un prix de référence, ce qui permet de comparer.</p>
+      <p style="margin-top:8px">Exemple : gagner 10 € sur un article qui coûte 20 € (50%), c'est très différent de gagner 10 € sur un article qui coûte 1 000 € (1%).</p>
+    </div>
+
+    <div style="margin-top:16px;margin-bottom:8px;font-weight:700">Il existe DEUX types de marge — attention à bien les distinguer !</div>
+    <div class="g2">
+      <div style="border:2px solid #bfdbfe;border-radius:10px;padding:14px">
+        <div style="font-weight:700;color:var(--blue);font-size:.95rem;margin-bottom:8px">1. Marge sur PA (taux de marge)</div>
+        <p style="font-size:.88rem;margin-bottom:8px">Le bénéfice est comparé au <strong>prix d'achat</strong>.</p>
+        <div class="fbox blue">$$m_{PA} = \frac{B}{PA} \times 100$$</div>
+        <p style="font-size:.82rem;color:var(--muted);margin-top:6px">Utilisé dans la <strong>distribution</strong> (supermarchés, magasins…)</p>
+      </div>
+      <div style="border:2px solid #bfdbfe;border-radius:10px;padding:14px">
+        <div style="font-weight:700;color:var(--blue);font-size:.95rem;margin-bottom:8px">2. Marge sur PV (taux de marque)</div>
+        <p style="font-size:.88rem;margin-bottom:8px">Le bénéfice est comparé au <strong>prix de vente</strong>.</p>
+        <div class="fbox blue">$$m_{PV} = \frac{B}{PV} \times 100$$</div>
+        <p style="font-size:.82rem;color:var(--muted);margin-top:6px">Utilisé dans l'<strong>industrie</strong> (fabricants, artisans — on dit PRUC)</p>
+      </div>
+    </div>
+    <div class="alert danger" style="margin-top:12px"><strong>🚨 Erreur classique :</strong> Pour la <strong>même situation</strong>, la marge sur PA et la marge sur PV donnent des <em>pourcentages différents</em>. Lis toujours l'énoncé pour savoir laquelle on te demande !</div>
+  </div>
+
+  <div class="card">
+    <h3>Comment calculer le PV à partir de la marge ?</h3>
+    <div class="concept">
+      <div class="ctitle">🧠 Le problème fréquent</div>
+      <p>Dans les exercices, on te donne souvent le PA et la marge souhaitée, et tu dois trouver le PV. La formule dépend du type de marge.</p>
+    </div>
+    <div class="g2" style="margin-top:12px">
+      <div>
+        <div style="font-weight:700;margin-bottom:6px">Si marge donnée <u>sur PA</u> :</div>
+        <div class="fbox blue">$$PV = PA \times (1 + m_{PA})$$</div>
+        <div class="analogy" style="font-size:.85rem"><div class="atitle">💡 Logique</div>PV = ce que tu as payé + le % que tu veux gagner dessus.</div>
+      </div>
+      <div>
+        <div style="font-weight:700;margin-bottom:6px">Si marge donnée <u>sur PV</u> :</div>
+        <div class="fbox blue">$$PV = \frac{PA}{1 - m_{PV}}$$</div>
+        <div class="analogy" style="font-size:.85rem"><div class="atitle">💡 Logique</div>Si le bénéfice est 30% du PV, alors le PA représente 70% du PV → PV = PA / 0,70.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Exemple complet étape par étape</h3>
+    <div class="worked">
+      <div class="wtitle">📖 Situation : un distributeur de télévisions</div>
+      <p>PA = <strong>315 € HTVA</strong>. Il veut une marge sur PA de <strong>65%</strong>.</p>
+    </div>
+    <div class="steps-box">
+      <div class="sb-title">🔢 Résolution pas à pas</div>
+      <div class="step"><div class="snum">1</div><div>Identifier ce qu'on connaît : PA = 315 €, m<sub>PA</sub> = 65% = 0,65</div></div>
+      <div class="step"><div class="snum">2</div><div>Choisir la bonne formule : marge sur PA → PV = PA × (1 + m<sub>PA</sub>)</div></div>
+      <div class="step"><div class="snum">3</div><div>Calculer : PV = 315 × (1 + 0,65) = 315 × <strong>1,65</strong> = <strong class="wans">519,75 € HTVA</strong></div></div>
+      <div class="step"><div class="snum">4</div><div>Vérification : B = 519,75 – 315 = 204,75 € → 204,75/315 = <strong>65%</strong> ✅</div></div>
+      <div class="step"><div class="snum">5</div><div>Prix affiché (TVA 21%) : 519,75 × 1,21 = <strong class="wans">628,90 € TVAC</strong></div></div>
+    </div>
+    <div class="worked" style="margin-top:12px">
+      <div class="wtitle">📖 Même situation, mais marge sur PV de 65%</div>
+      <p>PA = <strong>315 €</strong>, marge sur PV = 65%. Le PV sera <em>beaucoup plus élevé</em> !</p>
+    </div>
+    <div class="steps-box">
+      <div class="sb-title">🔢 Résolution pas à pas</div>
+      <div class="step"><div class="snum">1</div><div>Formule marge sur PV : PV = PA / (1 – m<sub>PV</sub>)</div></div>
+      <div class="step"><div class="snum">2</div><div>PV = 315 / (1 – 0,65) = 315 / <strong>0,35</strong> = <strong class="wans">900 € HTVA</strong></div></div>
+      <div class="step"><div class="snum">3</div><div>Vérification : B = 900–315 = 585 € → 585/900 = <strong>65%</strong> ✅</div></div>
+      <div class="step"><div class="snum">4</div><div>Prix affiché (TVA 21%) : 900 × 1,21 = <strong class="wans">1 089 € TVAC</strong></div></div>
+    </div>
+    <div class="alert info">Remarque : 65% sur PA donnait 519,75 €, mais 65% sur PV donnait 900 €. <strong>C'est le double !</strong> C'est pour ça que la distinction est cruciale.</div>
+  </div>
+
+  <div class="card" style="border-top:3px solid var(--blue)">
+    <h3>🧮 Calculateur — Marges</h3>
+    <div class="calc-grid">
+      <div class="fg"><label>Prix d'achat PA (€ HTVA)</label><input type="number" id="m-pa" placeholder="ex: 315" step="0.01"></div>
+      <div class="fg"><label>Prix de vente PV connu (€) — optionnel</label><input type="number" id="m-pv" placeholder="laisser vide si inconnu" step="0.01"></div>
+      <div class="fg"><label>Marge souhaitée (%)</label><input type="number" id="m-pct" placeholder="ex: 65" step="0.01"></div>
+      <div class="fg"><label>Type de marge</label>
+        <select id="m-type"><option value="pa">Sur prix d'achat (PA)</option><option value="pv">Sur prix de vente (PV)</option></select></div>
+    </div>
+    <button class="btn blue" onclick="calcMarge()">Calculer</button>
+    <div class="rbox" id="m-res"></div>
+  </div>
+
+  <div class="card">
+    <h3>📝 Exercices — essaie avant de regarder la solution</h3>
+
+    <div class="xcard">
+      <div class="xhead" onclick="tog(this)">Exercice 1 — Machines à laver (marge sur PA 65%) <span>▼</span></div>
+      <div class="xbody">
+        <p>Un distributeur achète ses machines à laver à <strong>425 € HTVA</strong>. Il veut une marge sur prix d'achat de <strong>65%</strong>.</p>
+        <ol style="margin-top:8px;padding-left:18px;line-height:2"><li>Quel est le PV HTVA ?</li><li>Quel prix affiche-t-il en magasin (TVA 21%) ?</li></ol>
+        <button class="sol-btn" onclick="togSol(this)">👁 Voir la solution détaillée</button>
+        <div class="sol">
+          <div class="sol-step">📌 Marge sur PA → PV = PA × (1 + m<sub>PA</sub>)</div>
+          <div class="sol-step">PV = 425 × (1 + 0,65) = 425 × 1,65 = <strong>701,25 € HTVA</strong></div>
+          <div class="sol-step" style="margin-top:8px">📌 Prix TVAC = PV × (1 + taux TVA)</div>
+          <div class="sol-step">TVAC = 701,25 × 1,21 = <strong>848,51 € TVAC</strong></div>
+          <div class="alert success" style="margin-top:8px">✅ Vérification : B = 701,25 – 425 = 276,25 € → 276,25/425 = <strong>65%</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="xcard">
+      <div class="xhead" onclick="tog(this)">Exercice 2 — Menuisier avec PRUC (marge sur PA 30%) <span>▼</span></div>
+      <div class="xbody">
+        <p>Un menuisier a calculé que son dressing coûte <strong>1 125 € de revient</strong> (PRUC). Il veut une marge de <strong>30% sur son prix de revient</strong>.</p>
+        <div class="alert info" style="margin-top:8px;margin-bottom:8px">ℹ️ Dans l'industrie, on utilise le <strong>PRUC</strong> (Prix de Revient Unitaire Complet) à la place du PA. Le calcul est identique.</div>
+        <ol style="padding-left:18px;line-height:2"><li>PV HTVA dans le devis ?</li><li>Prix payé par le client (TVA 21%) ?</li></ol>
+        <button class="sol-btn" onclick="togSol(this)">👁 Voir la solution détaillée</button>
+        <div class="sol">
+          <div class="sol-step">📌 Marge sur PRUC (= marge sur PA) → PV = PRUC × (1 + m)</div>
+          <div class="sol-step">PV = 1 125 × 1,30 = <strong>1 462,50 € HTVA</strong></div>
+          <div class="sol-step" style="margin-top:8px">TVAC = 1 462,50 × 1,21 = <strong>1 769,63 €</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="xcard">
+      <div class="xhead" onclick="tog(this)">Exercice 6 — Yaourts : chaîne de distribution <span>▼</span></div>
+      <div class="xbody">
+        <p>Une multinationale veut une marge de <strong>140% sur son PR de 0,45 €/pot</strong>. La grande distribution applique ensuite une marge de <strong>25% sur son PA</strong>.</p>
+        <ol style="padding-left:18px;line-height:2">
+          <li>Prix négocié avec la grande distribution ?</li>
+          <li>Prix final au consommateur (HTVA) ?</li>
+          <li>Peut-on ajouter 140% + 25% = 165% ? Pourquoi non ?</li>
+        </ol>
+        <button class="sol-btn" onclick="togSol(this)">👁 Voir la solution détaillée</button>
+        <div class="sol">
+          <div class="sol-step">📌 <strong>Étape 1</strong> — Prix de vente de la multinationale vers la GD :<br>PV₁ = 0,45 × (1 + 1,40) = 0,45 × 2,40 = <strong>1,08 €/pot</strong></div>
+          <div class="sol-step" style="margin-top:8px">📌 <strong>Étape 2</strong> — La GD achète à 1,08 € et applique 25% sur PA :<br>PV₂ = 1,08 × (1 + 0,25) = 1,08 × 1,25 = <strong>1,35 €/pot HTVA</strong></div>
+          <div class="sol-step" style="margin-top:8px">📌 <strong>Étape 3</strong> — Pourquoi pas 165% ?<br>Les deux marges s'appliquent sur des bases différentes (la 1ère sur 0,45 €, la 2ème sur 1,08 €). On ne peut jamais additionner des pourcentages calculés sur des bases différentes.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="xcard">
+      <div class="xhead" onclick="tog(this)">Exercice 10 — Retrouver les marges des deux côtés <span>▼</span></div>
+      <div class="xbody">
+        <p>Un commerçant achète un appareil électroménager pour <strong>73 €</strong>.</p>
+        <ol style="padding-left:18px;line-height:2">
+          <li>Pour gagner <strong>15% du PV</strong>, à combien doit-il le vendre ?</li>
+          <li>Ce bénéfice représente quel % du PA ?</li>
+        </ol>
+        <button class="sol-btn" onclick="togSol(this)">👁 Voir la solution détaillée</button>
+        <div class="sol">
+          <div class="sol-step">📌 <strong>Question a</strong> — marge sur PV = 15%<br>PV = PA / (1 – m<sub>PV</sub>) = 73 / (1 – 0,15) = 73 / 0,85 = <strong>85,88 €</strong></div>
+          <div class="sol-step" style="margin-top:8px">📌 <strong>Question b</strong> — marge sur PA = ?<br>B = 85,88 – 73 = 12,88 €<br>m<sub>PA</sub> = 12,88 / 73 × 100 = <strong>17,65%</strong></div>
+          <div class="alert info" style="margin-top:8px">Remarque : 15% sur PV ≠ 15% sur PA. Ici : 15% sur PV = 17,65% sur PA.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TVA ===== -->
+<section id="tva">
+  <h2><span style="color:var(--blue)">🧾</span> La TVA</h2>
+  <p class="lead">La TVA est une taxe que l'État perçoit sur chaque vente. C'est le consommateur final qui la paie, mais c'est l'entreprise qui la collecte et la reverse à l'État.</p>
+
+  <div class="card">
+    <h3>C'est quoi la TVA ? — En langage simple</h3>
+    <div class="concept">
+      <div class="ctitle">🧠 Le principe</div>
+      <p>Quand tu achètes une télé 500 €, une partie de ces 500 € va directement à l'État sous forme de TVA. L'entreprise qui te vend la télé sert juste d'intermédiaire : elle collecte la TVA que tu paies et la reverse à l'État.</p>
+    </div>
+    <div class="analogy">
+      <div class="atitle">🛒 Analogie</div>
+      <p>Imagine que le prix "de base" d'une télé est 413,22 €. L'État dit : "Je veux 21% en plus." L'entreprise ajoute 21% → tu paies 500 €. L'entreprise garde 413,22 € pour elle et donne 86,78 € à l'État.</p>
+    </div>
+    <div style="margin-top:14px;font-weight:700">Les taux TVA en Belgique :</div>
+    <table class="ctable" style="margin-top:8px">
+      <tr><th>Taux</th><th>Produits concernés</th></tr>
+      <tr><td><strong>21%</strong></td><td>Taux standard : électronique, vêtements, services…</td></tr>
+      <tr><td><strong>12%</strong></td><td>Restauration, produits phytosanitaires…</td></tr>
+      <tr><td><strong>6%</strong></td><td>Alimentaire, rénovations résidentielles, livres…</td></tr>
+      <tr><td><strong>0%</strong></td><td>Certains médicaments, exportations…</td></tr>
+    </table>
+    <div class="alert info" style="margin-top:12px">
+      <strong>B2B</strong> (entreprise → entreprise) : les prix sont toujours <strong>HTVA</strong> — les entreprises récupèrent la TVA qu'elles paient.<br>
+      <strong>B2C</strong> (entreprise → particulier) : les prix sont <strong>TVAC</strong> — c'est ce que voit le client dans un magasin.
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Les formules</h3>
+    <div class="g2">
+      <div>
+        <div class="fbox-title">HTVA → TVAC (ajouter la TVA)</div>
+        <div class="fbox blue">$$TVAC = HTVA \times (1 + t_{TVA})$$</div>
+        <div class="worked" style="font-size:.85rem"><div class="wtitle">Exemple</div>PV = 100 € HTVA, TVA 21%<br>TVAC = 100 × 1,21 = <strong>121 €</strong></div>
+      </div>
+      <div>
+        <div class="fbox-title">TVAC → HTVA (enlever la TVA)</div>
+        <div class="fbox blue">$$HTVA = \frac{TVAC}{1 + t_{TVA}}$$</div>
+        <div class="worked" style="font-size:.85rem"><div class="wtitle">Exemple</div>Prix affiché = 121 € TVAC<br>HTVA = 121 / 1,21 = <strong>100 €</strong></div>
+      </div>
+    </div>
+    <div class="alert warn" style="margin-top:4px"><strong>⚠️ Erreur fréquente :</strong> Pour passer de TVAC à HTVA, on ne soustrait pas 21% ! 121 – 21% de 121 ≠ 100. Il faut <em>diviser</em> par 1,21.</div>
+  </div>
+
+  <div class="card" style="border-top:3px solid var(--blue)">
+    <h3>🧮 Calculateur TVA</h3>
+    <div class="calc-grid">
+      <div class="fg"><label>Montant connu (€)</label><input type="number" id="tva-m" placeholder="ex: 701.25" step="0.01"></div>
+      <div class="fg"><label>Taux TVA</label>
+        <select id="tva-t"><option value="0.21">21%</option><option value="0.12">12%</option><option value="0.06">6%</option><option value="0">0%</option></select></div>
+      <div class="fg"><label>Conversion</label>
+        <select id="tva-d"><option value="htva">HTVA → TVAC (j'ajoute la TVA)</option><option value="tvac">TVAC → HTVA (j'enlève la TVA)</option></select></div>
+    </div>
+    <button class="btn blue" onclick="calcTVA()">Calculer</button>
+    <div class="rbox" id="tva-res"></div>
+  </div>
+</section>
+
+<!-- ===== INDICES ===== -->
+<section id="indices">
+  <h2><span style="color:var(--purple)">📈</span> Les Indices</h2>
+  <p class="lead">Un indice mesure une évolution dans le temps. Mais attention : une hausse de prix n'est pas forcément une "vraie" hausse si tout devient plus cher en même temps (inflation).</p>
+
+  <div class="card">
+    <h3>Évolution apparente — En langage simple</h3>
+    <div class="concept">
+      <div class="ctitle">🧠 Le principe</div>
+      <p>L'évolution apparente, c'est simplement : "De combien le prix a-t-il changé en %" entre deux dates. On compare les euros tels quels, sans tenir compte de l'inflation. On appelle ça les <strong>euros courants</strong>.</p>
+    </div>
+    <div class="fbox-title">Formule</div>
+    <div class="fbox purple">$$\text{Évolution apparente} = \frac{V_2 - V_1}{V_1} \times 100$$</div>
+    <div class="legend" style="margin-top:6px">
+      <div class="li"><span class="badge purple">V₁</span> Valeur au départ</div>
+      <div class="li"><span class="badge purple">V₂</span> Valeur à l'arrivée</div>
+    </div>
+    <div class="worked" style="margin-top:12px">
+      <div class="wtitle">📖 Exemple — Place de cinéma à Bruxelles</div>
+      <p>2020 : 11,15 € → 2023 : 13,18 €</p>
+      <p>Évol. apparente = (13,18 – 11,15) / 11,15 × 100 = 2,03 / 11,15 × 100 = <strong>+18,21%</strong></p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Évolution réelle — En langage simple</h3>
+    <div class="concept">
+      <div class="ctitle">🧠 Le problème</div>
+      <p>Si ton salaire augmente de 10% mais que tout ce que tu achètes augmente aussi de 10%, tu n'es <strong>pas plus riche</strong>. L'évolution réelle tient compte de l'inflation pour mesurer la vraie variation de pouvoir d'achat. On appelle ça les <strong>euros constants</strong>.</p>
+    </div>
+    <div class="analogy">
+      <div class="atitle">🛒 Analogie</div>
+      <p>Si une place de cinéma passe de 10 € à 12 € (+20%) mais que tout a augmenté de 20% à cause de l'inflation, le cinéma n'est pas devenu plus cher "en réalité". Son évolution réelle est 0%.</p>
+    </div>
+    <div class="fbox-title">Formule (les taux sont en décimal, ex: 18% → 0,18)</div>
+    <div class="fbox purple">$$\text{Évolution réelle} = \frac{1 + \text{évol. apparente}}{1 + \text{inflation}} - 1$$</div>
+    <div class="alert danger"><strong>🚨 Erreur classique :</strong> On ne soustrait PAS l'inflation de l'évolution apparente ! Ce serait une approximation. La formule exacte utilise le rapport (division).</div>
+    <div class="steps-box" style="margin-top:12px">
+      <div class="sb-title">🔢 Exemple complet — Cinéma</div>
+      <div class="step"><div class="snum">1</div><div>Évol. apparente = +18,21% → en décimal : 0,1821</div></div>
+      <div class="step"><div class="snum">2</div><div>Inflation 2020→2023 = +14,2% → en décimal : 0,142</div></div>
+      <div class="step"><div class="snum">3</div><div>Évol. réelle = (1 + 0,1821) / (1 + 0,142) – 1 = 1,1821 / 1,142 – 1 = 1,0351 – 1 = <strong>+3,51%</strong></div></div>
+      <div class="step"><div class="snum">4</div><div><strong>Interprétation :</strong> Le cinéma a augmenté de 18,21% en euros courants, mais en termes réels (pouvoir d'achat), il n'a augmenté que de 3,51%.</div></div>
+    </div>
+  </div>
+
+  <div class="card" style="border-top:3px solid var(--purple)">
+    <h3>🧮 Calculateur — Indices</h3>
+    <div class="calc-grid">
+      <div class="fg"><label>Valeur initiale V₁</label><input type="number" id="idx-v1" placeholder="ex: 11.15" step="0.0001"></div>
+      <div class="fg"><label>Valeur finale V₂</label><input type="number" id="idx-v2" placeholder="ex: 13.18" step="0.0001"></div>
+      <div class="fg"><label>Taux d'inflation sur la période (%) — optionnel</label><input type="number" id="idx-i" placeholder="ex: 14.2" step="0.01"></div>
+    </div>
+    <button class="btn purple" onclick="calcIdx()">Calculer</button>
+    <div class="rbox" id="idx-res"></div>
+  </div>
+
+  <div class="card">
+    <h3>📝 Exercices</h3>
+    <div class="xcard">
+      <div class="xhead" onclick="tog(this)">Exercice 1 — Place de cinéma à Bruxelles <span>▼</span></div>
+      <div class="xbody">
+        <p><strong>2020 :</strong> 11,15 € · <strong>2023 :</strong> 13,18 € · Inflation 2020→2023 : <strong>14,2%</strong></p>
+        <p style="margin-top:6px">Calculez et commentez l'évolution apparente et réelle.</p>
+        <button class="sol-btn" onclick="togSol(this)">👁 Voir la solution détaillée</button>
+        <div class="sol">
+          <div class="sol-step">Évol. apparente = (13,18–11,15)/11,15 × 100 = <strong>+18,21%</strong></div>
+          <div class="sol-step">Évol. réelle = 1,1821/1,142 – 1 = <strong>+3,51%</strong></div>
+          <div class="sol-step" style="margin-top:6px"><strong>Commentaire :</strong> Le billet de cinéma a augmenté de 18% en euros courants, mais une fois l'inflation déduite, la hausse réelle est seulement de 3,5%. La grande majorité de la hausse est due à l'inflation générale, pas à une vraie augmentation du prix relatif du cinéma.</div>
+        </div>
+      </div>
+    </div>
+    <div class="xcard">
+      <div class="xhead" onclick="tog(this)">Exercice 2 — Prix de l'essence SP95 <span>▼</span></div>
+      <div class="xbody">
+        <p><strong>2011 :</strong> 1,381 €/L · <strong>2023 :</strong> 1,889 €/L · Inflation sur la période : <strong>32,5%</strong></p>
+        <button class="sol-btn" onclick="togSol(this)">👁 Voir la solution détaillée</button>
+        <div class="sol">
+          <div class="sol-step">Évol. apparente = (1,889–1,381)/1,381 × 100 = <strong>+36,79%</strong></div>
+          <div class="sol-step">Évol. réelle = 1,3679/1,325 – 1 = <strong>+3,24%</strong></div>
+          <div class="sol-step"><strong>Commentaire :</strong> Malgré une hausse nominale de 37%, le prix de l'essence n'a presque pas augmenté en termes réels (seulement +3,2%). C'est l'inflation qui explique l'essentiel de la hausse apparente.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== INTÉRÊTS SIMPLES ===== -->
+<section id="is">
+  <h2><span style="color:var(--green)">📊</span> Intérêts simples</h2>
+  <p class="lead">Quand tu prêtes de l'argent (ou qu'on te le prête), tu reçois (ou tu paies) des intérêts. Avec les intérêts <strong>simples</strong>, ils sont calculés uniquement sur le capital de départ — pas de boule de neige.</p>
+
+  <div class="card">
+    <h3>C'est quoi les intérêts ? — En langage simple</h3>
+    <div class="concept">
+      <div class="ctitle">🧠 Le principe</div>
+      <p>Tu places 1 000 € en banque à 5% par an. Au bout d'un an, la banque te donne 50 € (= 5% de 1 000 €) en échange d'avoir utilisé ton argent. Ces 50 €, c'est l'<strong>intérêt</strong>. Tu récupères 1 050 € au total = la <strong>valeur acquise</strong>.</p>
+    </div>
+    <div class="analogy">
+      <div class="atitle">🛒 Analogie</div>
+      <p>C'est comme louer ton argent. Plus longtemps tu le prêtes, plus tu reçois de loyer. La banque te paie un "loyer" proportionnel au temps et au montant.</p>
+    </div>
+    <div class="alert info"><strong>Intérêts simples vs composés :</strong> Avec les intérêts <em>simples</em>, les intérêts ne génèrent pas eux-mêmes des intérêts. C'est linéaire. On les utilise pour des durées courtes (moins d'un an en général).</div>
+  </div>
+
+  <div class="card">
+    <h3>Les formules</h3>
+    <div class="g2">
+      <div><div class="fbox-title">Intérêt produit</div><div class="fbox green">$$I = C \times t \times n$$</div></div>
+      <div><div class="fbox-title">Valeur acquise (ce qu'on récupère)</div><div class="fbox green">$$V_n = C \times (1 + t \cdot n)$$</div></div>
+      <div><div class="fbox-title">Valeur actuelle (actualisation)</div><div class="fbox green">$$C = \frac{V_n}{1 + t \cdot n}$$</div></div>
+      <div><div class="fbox-title">Retrouver le taux</div><div class="fbox green">$$t = \frac{V_n/C\ -\ 1}{n}$$</div></div>
+    </div>
+    <div class="legend" style="margin-top:10px">
+      <div class="li"><span class="badge green">C</span> Capital de départ (€)</div>
+      <div class="li"><span class="badge green">t</span> Taux annuel en décimal (ex: 5% → 0,05)</div>
+      <div class="li"><span class="badge green">n</span> Durée <strong>en années</strong></div>
+      <div class="li"><span class="badge green">I</span> Intérêts (€)</div>
+      <div class="li"><span class="badge green">Vₙ</span> Valeur acquise = C + I</div>
+    </div>
+    <div class="alert warn" style="margin-top:10px">
+      <strong>⚠️ Toujours convertir la durée en années !</strong><br>
+      130 jours → n = 130 ÷ 365<br>
+      10 mois → n = 10 ÷ 12<br>
+      3 ans et 6 mois → n = 3,5
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>C'est quoi l'actualisation ?</h3>
+    <div class="concept">
+      <div class="ctitle">🧠 Le principe</div>
+      <p>Parfois on connaît la valeur <em>future</em> (ce qu'on devra rembourser dans X mois) et on veut savoir ce que ça vaut <em>aujourd'hui</em>. C'est l'<strong>actualisation</strong> : on "remonte le temps" pour trouver la valeur présente.</p>
+    </div>
+    <div class="worked">
+      <div class="wtitle">📖 Exemple — M. Dupont</div>
+      <p>M. Dupont devra rembourser <strong>7 892,50 €</strong> dans <strong>10 mois</strong>. Taux annuel = <strong>3%</strong>. Quelle est la valeur actuelle de sa dette ?</p>
+    </div>
+    <div class="steps-box">
+      <div class="sb-title">🔢 Résolution</div>
+      <div class="step"><div class="snum">1</div><div>n = 10 mois ÷ 12 = <strong>0,8333 ans</strong></div></div>
+      <div class="step"><div class="snum">2</div><div>Formule : C = Vₙ / (1 + t × n)</div></div>
+      <div class="step"><div class="snum">3</div><div>C = 7 892,50 / (1 + 0,03 × 0,8333) = 7 892,50 / 1,025 = <strong class="wans">7 700,00 €</strong></div></div>
+      <div class="step"><div class="snum">4</div><div>Sens : aujourd'hui, cette dette vaut 7 700 €. Les 192,50 € de différence, ce sont les intérêts qui s'accumuleront sur 10 mois.</div></div>
+    </div>
+  </div>
+
+  <div class="card" style="border-top:3px solid var(--green)">
+    <h3>🧮 Calculateur — Intérêts simples</h3>
+    <div class="calc-grid">
+      <div class="fg"><label>Capital C (€)</label><input type="number" id="is-c" placeholder="ex: 990" step="0.01"></div>
+      <div class="fg"><label>Taux annuel t (%)</label><input type="number" id="is-t" placeholder="ex: 2.5" step="0.0001"></div>
+      <div class="fg"><label>Durée (nombre)</label><input type="number" id="is-n" placeholder="ex: 130" step="1"></div>
+      <div class="fg"><label>Unité de durée</label>
+        <select id="is-u"><option value="365">Jours</option><option value="12">Mois</option><option value="1">Années</option></select></div>
+      <div class="fg"><label>Je veux calculer :</label>
+        <select id="is-calc" onchange="isToggle()">
+          <option value="vn">La valeur acquise Vₙ</option>
+          <option value="c">Le capital C (je connais Vₙ)</option>
+          <option value="t">Le taux t (je connais C et Vₙ)</option>
+        </select></div>
+      <div class="fg" id="is-vn-g" style="display:none"><label>Valeur acquise Vₙ (€) connue</label><input type="number" id="is-vn" placeholder="ex: 7892.50" step="0.01"></div>
+    </div>
+    <button class="btn green" onclick="calcIS()">Calculer</button>
+    <div class="rbox" id="is-res"></div>
+  </div>
+
+  <div class="card">
+    <h3>📝 Exercices</h3>
+    <div class="xcard">
+      <div class="xhead" onclick="tog(this)">Exercice 1 — Capital 990 € / 130 jours / 2,5% <span>▼</span></div>
+      <div class="xbody">
+        <p>Quel intérêt rapporte un capital de <strong>990 €</strong> au taux annuel de <strong>2,5%</strong> pendant <strong>130 jours</strong> ?</p>
+        <button class="sol-btn" onclick="togSol(this)">👁 Voir la solution détaillée</button>
+        <div class="sol">
+          <div class="sol-step">Convertir la durée : n = 130 / 365 = <strong>0,35616 ans</strong></div>
+          <div class="sol-step">Intérêt : I = C × t × n = 990 × 0,025 × 0,35616 = <strong>8,81 €</strong></div>
+          <div class="sol-step">Valeur acquise : Vₙ = 990 + 8,81 = <strong>998,81 €</strong></div>
+        </div>
+      </div>
+    </div>
+    <div class="xcard">
+      <div class="xhead" onclick="tog(this)">Exercice 2 — Trouver le taux d'intérêt annuel <span>▼</span></div>
+      <div class="xbody">
+        <p>Une somme de <strong>2 141,80 €</strong> placée pendant <strong>3 ans et 6 mois</strong> rapporte un intérêt total de <strong>300 €</strong>. Quel est le taux annuel ?</p>
+        <button class="sol-btn" onclick="togSol(this)">👁 Voir la solution détaillée</button>
+        <div class="sol">
+          <div class="sol-step">n = 3,5 ans (3 ans + 6 mois)</div>
+          <div class="sol-step">Vₙ = 2 141,80 + 300 = 2 441,80 €</div>
+          <div class="sol-step">t = (Vₙ/C – 1) / n = (2 441,80/2 141,80 – 1) / 3,5 = 0,14009 / 3,5 = <strong>4,00% par an</strong></div>
+        </div>
+      </div>
+    </div>
+    <div class="xcard">
+      <div class="xhead" onclick="tog(this)">Exercice 5 — Valeur actuelle d'une dette <span>▼</span></div>
+      <div class="xbody">
+        <p>M. Dupont doit rembourser <strong>7 892,50 €</strong> dans <strong>10 mois</strong>. Taux annuel simple = <strong>3%</strong>. Valeur actuelle ?</p>
+        <button class="sol-btn" onclick="togSol(this)">👁 Voir la solution détaillée</button>
+        <div class="sol">
+          <div class="sol-step">n = 10/12 = 0,8333 ans</div>
+          <div class="sol-step">C = 7 892,50 / (1 + 0,03 × 0,8333) = 7 892,50 / 1,025 = <strong>7 700,00 €</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== INTÉRÊTS COMPOSÉS ===== -->
+<section id="ic">
+  <h2><span style="color:var(--amber)">🔄</span> Intérêts composés</h2>
+  <p class="lead">Avec les intérêts composés, les intérêts s'ajoutent au capital et produisent eux-mêmes des intérêts. C'est l'effet boule de neige.</p>
+
+  <div class="card">
+    <h3>C'est quoi la différence avec les intérêts simples ?</h3>
+    <div class="concept">
+      <div class="ctitle">🧠 Le principe</div>
+      <p>Imagine que tu places 1 000 € à 10%/an.</p>
+      <ul style="margin-top:8px;padding-left:18px;line-height:2">
+        <li><strong>Intérêts simples :</strong> Chaque année tu gagnes 100 € (= 10% de 1 000 €). Après 3 ans : 1 000 + 3×100 = <strong>1 300 €</strong>.</li>
+        <li><strong>Intérêts composés :</strong> An 1 : +100 € → 1 100 €. An 2 : +110 € (10% de 1 100) → 1 210 €. An 3 : +121 € → <strong>1 331 €</strong>. Tu gagnes plus !</li>
+      </ul>
+    </div>
+    <div class="analogy">
+      <div class="atitle">❄️ La boule de neige</div>
+      <p>C'est comme une boule de neige qui roule : plus elle est grande, plus elle ramasse de neige vite. Les intérêts grossissent le capital, qui à son tour produit plus d'intérêts.</p>
+    </div>
+    <div class="alert warn">Les intérêts composés s'utilisent pour les placements et emprunts sur plusieurs années. Plus la durée est longue, plus l'effet est spectaculaire !</div>
+  </div>
+
+  <div class="card">
+    <h3>Les formules</h3>
+    <div class="g2">
+      <div><div class="fbox-title">Valeur acquise (capitalisation)</div><div class="fbox amber">$$V_n = C \times (1+i)^n$$</div></div>
+      <div><div class="fbox-title">Valeur actuelle (actualisation)</div><div class="fbox amber">$$C = \frac{V_n}{(1+i)^n}$$</div></div>
+      <div><div class="fbox-title">Retrouver le taux</div><div class="fbox amber">$$i = \left(\frac{V_n}{C}\right)^{1/n} - 1$$</div></div>
+      <div><div class="fbox-title">Retrouver la durée</div><div class="fbox amber">$$n = \frac{\ln(V_n/C)}{\ln(1+i)}$$</div></div>
+    </div>
+    <div class="legend" style="margin-top:10px">
+      <div class="li"><span class="badge amber">i</span> Taux <strong>par période</strong> (pas forcément annuel !)</div>
+      <div class="li"><span class="badge amber">n</span> Nombre de <strong>périodes</strong> (pas forcément des années !)</div>
+    </div>
+    <div class="alert danger" style="margin-top:10px">
+      <strong>🚨 Point crucial — La périodicité !</strong><br>
+      <strong>i</strong> et <strong>n</strong> doivent être dans la <strong>même unité de temps</strong>.<br>
+      Si capitalisation mensuelle et taux annuel de 6% → i = 6%/12 = 0,5%/mois, n = nombre de mois.<br>
+      Si capitalisation trimestrielle → i = 6%/4 = 1,5%/trimestre, n = nombre de trimestres.
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Exemple complet</h3>
+    <div class="worked">
+      <div class="wtitle">📖 23 000 € placés 17 ans à 6,5%/an</div>
+    </div>
+    <div class="steps-box">
+      <div class="sb-title">🔢 Résolution</div>
+      <div class="step"><div class="snum">1</div><div>Capitalisation annuelle → i = 6,5% = 0,065 | n = 17 ans</div></div>
+      <div class="step"><div class="snum">2</div><div>Vₙ = 23 000 × (1,065)¹⁷</div></div>
+      <div class="step"><div class="snum">3</div><div>(1,065)¹⁷ = 2,9170 (avec calculatrice : 1,065 ^ 17)</div></div>
+      <div class="step"><div class="snum">4</div><div>Vₙ = 23 000 × 2,9170 = <strong class="wans">67 091 €</strong></div></div>
+      <div class="step"><div class="snum">5</div><div>En intérêts simples ça aurait donné : 23 000 × (1 + 0,065×17) = 23 000 × 2,105 = 48 415 € — bien moins !</div></div>
+    </div>
+  </div>
+
+  <div class="card" style="border-top:3px solid var(--amber)">
+    <h3>🧮 Calculateur — Intérêts composés</h3>
+    <div class="calc-grid">
+      <div class="fg"><label>Capital C (€)</label><input type="number" id="ic-c" placeholder="ex: 23000" step="0.01"></div>
+      <div class="fg"><label>Taux annuel (%)</label><input type="number" id="ic-t" placeholder="ex: 6.5" step="0.0001"></div>
+      <div class="fg"><label>Durée (années)</label><input type="number" id="ic-n" placeholder="ex: 17" step="0.01"></div>
+      <div class="fg"><label>Capitalisation</label>
+        <select id="ic-cap"><option value="1">Annuelle</option><option value="2">Semestrielle</option><option value="4">Trimestrielle</option><option value="12">Mensuelle</option></select></div>
+      <div class="fg"><label>Je veux calculer :</label>
+        <select id="ic-calc" onchange="icToggle()">
+          <option value="vn">La valeur acquise Vₙ</option>
+          <option value="c">Le capital C (je connais Vₙ)</option>
+          <option value="t">Le taux annuel</option>
+          <option value="n">La durée en années</option>
+        </select></div>
+      <div class="fg" id="ic-vn-g" style="display:none"><label>Valeur acquise Vₙ (€) connue</label><input type="number" id="ic-vn" placeholder="ex: 50000" step="0.01"></div>
+    </div>
+    <button class="btn amber" onclick="calcIC()">Calculer</button>
+    <div class="rbox" id="ic-res"></div>
+  </div>
+
+  <div class="card">
+    <h3>📝 Exercices</h3>
+    <div class="xcard">
+      <div class="xhead" onclick="tog(this)">Exercice 3 — Un prix qui double en 12 ans <span>▼</span></div>
+      <div class="xbody">
+        <p>Le prix moyen d'un produit a <strong>doublé en 12 ans</strong>. Quel taux d'augmentation annuel moyen a-t-il subi ?</p>
+        <div class="alert info" style="margin-top:8px">💡 Astuce : "doubler" signifie Vₙ = 2 × C. Donc Vₙ/C = 2.</div>
+        <button class="sol-btn" onclick="togSol(this)">👁 Voir la solution détaillée</button>
+        <div class="sol">
+          <div class="sol-step">On sait : Vₙ = 2C, n = 12 ans</div>
+          <div class="sol-step">Formule du taux : i = (Vₙ/C)^(1/n) – 1 = 2^(1/12) – 1</div>
+          <div class="sol-step">2^(1/12) = 1,05946 → i = 0,05946 = <strong>5,95% par an</strong></div>
+          <div class="sol-step"><em>Sens : si le prix augmente de 5,95% chaque année, il double en 12 ans.</em></div>
+        </div>
+      </div>
+    </div>
+    <div class="xcard">
+      <div class="xhead" onclick="tog(this)">Exercice 7 — Quelle offre choisir pour une propriété ? <span>▼</span></div>
+      <div class="xbody">
+        <p>Pour une propriété mise en vente :<br>
+        A offre <strong>75 000 € immédiatement</strong><br>
+        B offre <strong>89 250 € dans 4 ans</strong><br>
+        C offre <strong>98 450 € dans 6 ans</strong><br>
+        Taux d'intérêt composé = <strong>4,75%/an</strong></p>
+        <div class="alert info" style="margin-top:8px">💡 Pour comparer, on ramène toutes les offres à aujourd'hui (valeur actuelle). L'offre avec la valeur actuelle la plus haute est la meilleure pour le vendeur.</div>
+        <button class="sol-btn" onclick="togSol(this)">👁 Voir la solution détaillée</button>
+        <div class="sol">
+          <div class="sol-step"><strong>A (maintenant) :</strong> 75 000 € → valeur actuelle = <strong>75 000 €</strong></div>
+          <div class="sol-step"><strong>B :</strong> C = 89 250 / (1,0475)⁴ = 89 250 / 1,2054 = <strong>74 044 €</strong></div>
+          <div class="sol-step"><strong>C :</strong> C = 98 450 / (1,0475)⁶ = 98 450 / 1,3225 = <strong>74 439 €</strong></div>
+          <div class="sol-step" style="margin-top:6px">75 000 > 74 439 > 74 044 → <strong>L'offre A est la meilleure pour le vendeur.</strong></div>
+          <div class="sol-step"><em>Même si B et C semblent plus élevés "en chiffres absolus", en tenant compte du temps et des intérêts, l'argent comptant vaut plus.</em></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ANNUITÉS REMBOURSEMENT ===== -->
+<section id="ar">
+  <h2><span style="color:var(--rose)">🏦</span> Annuités de remboursement</h2>
+  <p class="lead">Quand tu empruntes de l'argent à une banque, tu rembourses chaque mois (ou chaque an) la même somme. Cette somme s'appelle une <strong>annuité</strong> (ou mensualité).</p>
+
+  <div class="card">
+    <h3>C'est quoi une annuité de remboursement ? — En langage simple</h3>
+    <div class="concept">
+      <div class="ctitle">🧠 Le principe</div>
+      <p>Tu empruntes 10 000 € à la banque. Elle te dit : "Tu me rembourseras 300 € par mois pendant 3 ans et demi." Ces 300 €/mois, c'est ton annuité (ou mensualité). Chaque paiement rembourse une partie du capital ET des intérêts.</p>
+    </div>
+    <div class="analogy">
+      <div class="atitle">🏠 Analogie — Le crédit immobilier</div>
+      <p>C'est exactement comme un prêt hypothécaire. Tu empruntes 200 000 € et tu rembourses chaque mois la même somme pendant 20 ans. Au début, tu rembourses surtout des intérêts. Vers la fin, tu rembourses surtout du capital.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Les formules</h3>
+    <div class="g2">
+      <div>
+        <div class="fbox-title">Calculer la mensualité / annuité</div>
+        <div class="fbox rose">$$a = C \times \frac{i}{1-(1+i)^{-n}}$$</div>
+      </div>
+      <div>
+        <div class="fbox-title">Calculer le capital empruntable</div>
+        <div class="fbox rose">$$C = a \times \frac{1-(1+i)^{-n}}{i}$$</div>
+      </div>
+    </div>
+    <div class="legend" style="margin-top:10px">
+      <div class="li"><span class="badge rose">a</span> Annuité / mensualité (€)</div>
+      <div class="li"><span class="badge rose">C</span> Capital emprunté (€)</div>
+      <div class="li"><span class="badge rose">i</span> Taux par période</div>
+      <div class="li"><span class="badge rose">n</span> Nombre de périodes</div>
+    </div>
+    <div class="alert warn" style="margin-top:10px">
+      <strong>⚠️ Adapter le taux à la période !</strong><br>
+      Remboursement mensuel + taux annuel 7% → <strong>i = 7%/12 = 0,583%/mois</strong>, <strong>n = années × 12</strong><br>
+      Remboursement semestriel + taux annuel 7% → <strong>i = 7%/2 = 3,5%/semestre</strong>, <strong>n = années × 2</strong>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Exemple complet</h3>
+    <div class="worked">
+      <div class="wtitle">📖 Ménage — Emprunt immobilier 20 ans à 7%</div>
+      <p>Le ménage peut rembourser max <strong>620 €/mois</strong>. Combien peut-il emprunter ?</p>
+    </div>
+    <div class="steps-box">
+      <div class="sb-title">🔢 Résolution</div>
+      <div class="step"><div class="snum">1</div><div>Périodicité mensuelle : i = 7% / 12 = 0,5833% = 0,005833</div></div>
+      <div class="step"><div class="snum">2</div><div>n = 20 × 12 = 240 mois</div></div>
+      <div class="step"><div class="snum">3</div><div>C = 620 × (1 – (1,005833)⁻²⁴⁰) / 0,005833</div></div>
+      <div class="step"><div class="snum">4</div><div>(1,005833)²⁴⁰ = 4,0387 → (1,005833)⁻²⁴⁰ = 0,2476</div></div>
+      <div class="step"><div class="snum">5</div><div>C = 620 × (1 – 0,2476) / 0,005833 = 620 × 0,7524 / 0,005833 = 620 × 128,97 = <strong class="wans">79 960 €</strong></div></div>
+      <div class="step"><div class="snum">6</div><div>Total remboursé = 620 × 240 = 148 800 € → intérêts = 148 800 – 79 960 = <strong>68 840 €</strong> !</div></div>
+    </div>
+  </div>
+
+  <div class="card" style="border-top:3px solid var(--rose)">
+    <h3>🧮 Calculateur — Remboursement</h3>
+    <div class="calc-grid">
+      <div class="fg"><label>Capital C (€)</label><input type="number" id="ar-c" placeholder="ex: 87000" step="0.01"></div>
+      <div class="fg"><label>Taux annuel (%)</label><input type="number" id="ar-t" placeholder="ex: 7" step="0.0001"></div>
+      <div class="fg"><label>Durée (années)</label><input type="number" id="ar-n" placeholder="ex: 20" step="0.5"></div>
+      <div class="fg"><label>Périodicité des paiements</label>
+        <select id="ar-per"><option value="12">Mensuelle</option><option value="4">Trimestrielle</option><option value="2">Semestrielle</option><option value="1">Annuelle</option></select></div>
+      <div class="fg"><label>Je veux calculer :</label>
+        <select id="ar-calc" onchange="arToggle()">
+          <option value="a">La mensualité / annuité a</option>
+          <option value="c">Le capital empruntable C</option>
+        </select></div>
+      <div class="fg" id="ar-a-g" style="display:none"><label>Mensualité / annuité connue a (€)</label><input type="number" id="ar-a" placeholder="ex: 620" step="0.01"></div>
+    </div>
+    <button class="btn rose" onclick="calcAR()">Calculer</button>
+    <div class="rbox" id="ar-res"></div>
+  </div>
+
+  <div class="card">
+    <h3>📝 Exercices</h3>
+    <div class="xcard">
+      <div class="xhead" onclick="tog(this)">Exercice 1 — Tableau d'amortissement 37 184 € / 6,55% / 5 ans <span>▼</span></div>
+      <div class="xbody">
+        <p>Emprunt de <strong>37 184 €</strong> à <strong>6,55%/an</strong>, remboursement par <strong>annuités constantes</strong> sur <strong>5 ans</strong>. Calculez l'annuité.</p>
+        <button class="sol-btn" onclick="togSol(this)">👁 Voir la solution détaillée</button>
+        <div class="sol">
+          <div class="sol-step">i = 6,55% = 0,0655 (annuel) | n = 5 ans</div>
+          <div class="sol-step">a = 37 184 × 0,0655 / (1 – (1,0655)⁻⁵) = 2 435,55 / 0,27215 = <strong>8 948,49 €/an</strong></div>
+        </div>
+      </div>
+    </div>
+    <div class="xcard">
+      <div class="xhead" onclick="tog(this)">Exercice 11 — Appartement 116 250 € / 25 ans / 6% <span>▼</span></div>
+      <div class="xbody">
+        <p>a) Mensualité pour rembourser <strong>116 250 €</strong> en <strong>25 ans</strong> à <strong>6%/an</strong> ?<br>b) Salaire minimum si la charge de remboursement ne peut dépasser 1/3 du salaire ?</p>
+        <button class="sol-btn" onclick="togSol(this)">👁 Voir la solution détaillée</button>
+        <div class="sol">
+          <div class="sol-step">i = 6%/12 = 0,5%/mois = 0,005 | n = 25×12 = 300 mois</div>
+          <div class="sol-step">a = 116 250 × 0,005 / (1 – (1,005)⁻³⁰⁰) = 581,25 / 0,7763 = <strong>748,76 €/mois</strong></div>
+          <div class="sol-step" style="margin-top:6px">b) 748,76 ≤ salaire/3 → salaire ≥ 748,76 × 3 = <strong>2 246,28 €/mois</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ANNUITÉS PLACEMENT ===== -->
+<section id="ap">
+  <h2><span style="color:var(--rose)">💹</span> Annuités de placement</h2>
+  <p class="lead">Ici tu mets de l'argent de côté régulièrement (chaque mois, chaque an…) pour constituer un capital futur. C'est le principe d'un plan d'épargne.</p>
+
+  <div class="card">
+    <h3>C'est quoi une annuité de placement ? — En langage simple</h3>
+    <div class="concept">
+      <div class="ctitle">🧠 Le principe</div>
+      <p>Tu décides de mettre 200 € de côté chaque mois pendant 10 ans. Chaque versement rapporte des intérêts composés. À la fin, tu as un capital plus grand que simplement 200 × 120 mois = 24 000 €, car les intérêts s'accumulent.</p>
+    </div>
+    <div class="analogy">
+      <div class="atitle">🏖️ Analogie — L'épargne voyage</div>
+      <p>Tu veux partir en voyage dans 3 ans et tu as besoin de 5 000 €. Tu places chaque mois la même somme sur un compte épargne à 3%/an. Combien dois-tu mettre de côté chaque mois pour y arriver ?</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Les formules</h3>
+    <div class="g2">
+      <div>
+        <div class="fbox-title">Valeur future au dernier versement</div>
+        <div class="fbox rose">$$V_n = a \times \frac{(1+i)^n - 1}{i}$$</div>
+      </div>
+      <div>
+        <div class="fbox-title">Versement nécessaire pour atteindre Vₙ</div>
+        <div class="fbox rose">$$a = V_n \times \frac{i}{(1+i)^n - 1}$$</div>
+      </div>
+    </div>
+    <div class="legend" style="margin-top:10px">
+      <div class="li"><span class="badge rose">a</span> Versement périodique (€)</div>
+      <div class="li"><span class="badge rose">Vₙ</span> Capital constitué au dernier versement</div>
+      <div class="li"><span class="badge rose">i</span> Taux par période</div>
+      <div class="li"><span class="badge rose">n</span> Nombre de versements</div>
+    </div>
+    <div class="alert info" style="margin-top:10px">
+      <strong>Valeur décalée :</strong> Si on veut la valeur X périodes <em>après</em> le dernier versement, on capitalise encore :<br>
+      V<sub>n+X</sub> = Vₙ × (1 + i)<sup>X</sup>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Exemple complet</h3>
+    <div class="worked">
+      <div class="wtitle">📖 Constituer 25 000 € en 10 ans (versements mensuels, 4%/an)</div>
+    </div>
+    <div class="steps-box">
+      <div class="sb-title">🔢 Résolution — Quel versement mensuel ?</div>
+      <div class="step"><div class="snum">1</div><div>i = 4%/12 = 0,3333%/mois = 0,003333</div></div>
+      <div class="step"><div class="snum">2</div><div>n = 10 × 12 = 120 versements mensuels</div></div>
+      <div class="step"><div class="snum">3</div><div>a = 25 000 × 0,003333 / ((1,003333)¹²⁰ – 1)</div></div>
+      <div class="step"><div class="snum">4</div><div>(1,003333)¹²⁰ = 1,4908</div></div>
+      <div class="step"><div class="snum">5</div><div>a = 83,33 / (1,4908 – 1) = 83,33 / 0,4908 = <strong class="wans">169,79 €/mois</strong></div></div>
+      <div class="step"><div class="snum">6</div><div>Total versé = 169,79 × 120 = 20 375 € → intérêts = 25 000 – 20 375 = <strong>4 625 €</strong> gagnés !</div></div>
+    </div>
+  </div>
+
+  <div class="card" style="border-top:3px solid var(--rose)">
+    <h3>🧮 Calculateur — Placement</h3>
+    <div class="calc-grid">
+      <div class="fg"><label>Versement périodique a (€)</label><input type="number" id="ap-a" placeholder="ex: 600" step="0.01"></div>
+      <div class="fg"><label>Taux annuel (%)</label><input type="number" id="ap-t" placeholder="ex: 3" step="0.0001"></div>
+      <div class="fg"><label>Nombre de versements n</label><input type="number" id="ap-n" placeholder="ex: 15" step="1"></div>
+      <div class="fg"><label>Périodicité</label>
+        <select id="ap-per"><option value="1">Annuelle</option><option value="12">Mensuelle</option><option value="4">Trimestrielle</option></select></div>
+      <div class="fg"><label>Je veux calculer :</label>
+        <select id="ap-calc" onchange="apToggle()">
+          <option value="vn">La valeur future Vₙ</option>
+          <option value="a">Le versement a (je connais Vₙ)</option>
+        </select></div>
+      <div class="fg" id="ap-vn-g" style="display:none"><label>Capital visé Vₙ (€)</label><input type="number" id="ap-vn" placeholder="ex: 25000" step="0.01"></div>
+    </div>
+    <button class="btn rose" onclick="calcAP()">Calculer</button>
+    <div class="rbox" id="ap-res"></div>
+  </div>
+
+  <div class="card">
+    <h3>📝 Exercices</h3>
+    <div class="xcard">
+      <div class="xhead" onclick="tog(this)">Exercice 1 — 15 versements annuels de 600 € à 3% <span>▼</span></div>
+      <div class="xbody">
+        <p>a) Valeur au moment du dernier versement ? b) Valeur 2 ans après le dernier versement ?</p>
+        <button class="sol-btn" onclick="togSol(this)">👁 Voir la solution détaillée</button>
+        <div class="sol">
+          <div class="sol-step"><strong>a)</strong> i = 3% | n = 15 versements annuels<br>Vₙ = 600 × ((1,03)¹⁵ – 1) / 0,03 = 600 × 18,5989 = <strong>11 159,35 €</strong></div>
+          <div class="sol-step"><strong>b)</strong> 2 ans après → capitaliser encore 2 ans :<br>V = 11 159,35 × (1,03)² = 11 159,35 × 1,0609 = <strong>11 839,40 €</strong></div>
+        </div>
+      </div>
+    </div>
+    <div class="xcard">
+      <div class="xhead" onclick="tog(this)">Exercice 3 — Constituer 25 000 € en 10 ans, mensuel, 4% <span>▼</span></div>
+      <div class="xbody">
+        <p>Quel versement mensuel faut-il pour constituer <strong>25 000 €</strong> au bout de <strong>10 ans</strong> ? Taux annuel = <strong>4%</strong>, capitalisation mensuelle.</p>
+        <button class="sol-btn" onclick="togSol(this)">👁 Voir la solution détaillée</button>
+        <div class="sol">
+          <div class="sol-step">i = 4%/12 = 0,3333%/mois | n = 120 mois</div>
+          <div class="sol-step">a = 25 000 × 0,003333 / ((1,003333)¹²⁰ – 1) = 83,33 / 0,4908 = <strong>169,79 €/mois</strong></div>
+        </div>
+      </div>
+    </div>
+    <div class="xcard">
+      <div class="xhead" onclick="tog(this)">Exercice 7 — L'économie des cigarettes <span>▼</span></div>
+      <div class="xbody">
+        <p>À 18 ans, vous fumez 1 paquet/jour à 8 €. Votre frère (15 ans) ne fume pas et place <strong>8 € × 365 = 2 920 €/an</strong> à <strong>4%/an</strong>. À 65 ans, combien a-t-il épargné ? (durée = 50 ans de versements)</p>
+        <button class="sol-btn" onclick="togSol(this)">👁 Voir la solution détaillée</button>
+        <div class="sol">
+          <div class="sol-step">i = 4% | n = 50 versements annuels</div>
+          <div class="sol-step">Vₙ = 2 920 × ((1,04)⁵⁰ – 1) / 0,04</div>
+          <div class="sol-step">(1,04)⁵⁰ = 7,1067</div>
+          <div class="sol-step">Vₙ = 2 920 × (7,1067 – 1) / 0,04 = 2 920 × 152,67 = <strong>445 795 €</strong></div>
+          <div class="sol-step"><em>En comparaison, fumer représente 8 × 365 × 50 = 146 000 € dépensés… et une fortune perdue.</em></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+</div>
+
+<script>
+function show(id) {
+  document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.sidebar a').forEach(a => a.classList.remove('active'));
+  const sec = document.getElementById(id);
+  if (sec) sec.classList.add('active');
+  const nav = document.getElementById('nav-' + id);
+  if (nav) nav.classList.add('active');
+  window.scrollTo(0, 0);
+}
+function tog(h) {
+  const b = h.nextElementSibling;
+  b.style.display = b.style.display === 'block' ? 'none' : 'block';
+  h.querySelector('span').textContent = b.style.display === 'block' ? '▲' : '▼';
+}
+function togSol(btn) {
+  const s = btn.nextElementSibling;
+  s.classList.toggle('show');
+  btn.textContent = s.classList.contains('show') ? '🙈 Masquer la solution' : '👁 Voir la solution détaillée';
+}
+function setRes(id, html) {
+  const el = document.getElementById(id);
+  el.innerHTML = html;
+  el.classList.add('show');
+}
+function fmt(n) { return n.toLocaleString('fr-BE', {minimumFractionDigits:2, maximumFractionDigits:2}); }
+
+function calcMarge() {
+  const pa = parseFloat(document.getElementById('m-pa').value);
+  const pvIn = parseFloat(document.getElementById('m-pv').value);
+  const pct = parseFloat(document.getElementById('m-pct').value) / 100;
+  const type = document.getElementById('m-type').value;
+  if (!isNaN(pa) && !isNaN(pct)) {
+    let pv, b;
+    if (type === 'pa') {
+      pv = pa * (1 + pct); b = pv - pa;
+      setRes('m-res', `<strong>Formule :</strong> PV = PA × (1 + m<sub>PA</sub>) = ${fmt(pa)} × ${(1+pct).toFixed(4)}<br>
+        PV HTVA = <span class="rval">${fmt(pv)} €</span><br>
+        Bénéfice = ${fmt(b)} € | Marge sur PV équivalente = ${(b/pv*100).toFixed(2)}%<br>
+        Prix TVAC 21% = <span class="rval">${fmt(pv*1.21)} €</span>`);
+    } else {
+      pv = pa / (1 - pct); b = pv - pa;
+      setRes('m-res', `<strong>Formule :</strong> PV = PA / (1 – m<sub>PV</sub>) = ${fmt(pa)} / ${(1-pct).toFixed(4)}<br>
+        PV HTVA = <span class="rval">${fmt(pv)} €</span><br>
+        Bénéfice = ${fmt(b)} € | Marge sur PA équivalente = ${(b/pa*100).toFixed(2)}%<br>
+        Prix TVAC 21% = <span class="rval">${fmt(pv*1.21)} €</span>`);
+    }
+  } else if (!isNaN(pa) && !isNaN(pvIn)) {
+    const b = pvIn - pa;
+    setRes('m-res', `Bénéfice = ${fmt(pvIn)} – ${fmt(pa)} = ${fmt(b)} €<br>
+      Marge sur PA = <span class="rval">${(b/pa*100).toFixed(2)}%</span><br>
+      Marge sur PV = <span class="rval">${(b/pvIn*100).toFixed(2)}%</span>`);
+  } else {
+    setRes('m-res', '⚠️ Veuillez entrer PA + (% de marge ou PV connu).');
+  }
+}
+
+function calcTVA() {
+  const m = parseFloat(document.getElementById('tva-m').value);
+  const t = parseFloat(document.getElementById('tva-t').value);
+  const d = document.getElementById('tva-d').value;
+  if (isNaN(m)) { setRes('tva-res', '⚠️ Entrez un montant.'); return; }
+  if (d === 'htva') {
+    setRes('tva-res', `HTVA : ${fmt(m)} €<br>TVA (${(t*100).toFixed(0)}%) : ${fmt(m*t)} €<br>TVAC = <span class="rval">${fmt(m*(1+t))} €</span>`);
+  } else {
+    const htva = m / (1 + t);
+    setRes('tva-res', `TVAC : ${fmt(m)} €<br>TVA (${(t*100).toFixed(0)}%) : ${fmt(m - htva)} €<br>HTVA = <span class="rval">${fmt(htva)} €</span>`);
+  }
+}
+
+function calcIdx() {
+  const v1 = parseFloat(document.getElementById('idx-v1').value);
+  const v2 = parseFloat(document.getElementById('idx-v2').value);
+  const infStr = document.getElementById('idx-i').value;
+  const inf = parseFloat(infStr) / 100;
+  if (isNaN(v1) || isNaN(v2)) { setRes('idx-res', '⚠️ Entrez V₁ et V₂.'); return; }
+  const evA = (v2 - v1) / v1;
+  let html = `Évolution apparente = (${fmt(v2)} – ${fmt(v1)}) / ${fmt(v1)} × 100 = <span class="rval">${(evA*100).toFixed(2)}%</span>`;
+  if (infStr !== '' && !isNaN(inf)) {
+    const evR = (1 + evA) / (1 + inf) - 1;
+    html += `<br>Évolution réelle = ${(1+evA).toFixed(4)} / ${(1+inf).toFixed(4)} – 1 = <span class="rval">${(evR*100).toFixed(2)}%</span>`;
+    if (evR > 0.001) html += '<br><em>→ Hausse réelle malgré l\'inflation</em>';
+    else if (evR < -0.001) html += '<br><em>→ Baisse réelle : l\'inflation est plus forte que la hausse nominale</em>';
+    else html += '<br><em>→ Prix stable en termes réels</em>';
+  }
+  setRes('idx-res', html);
+}
+
+function isToggle() {
+  document.getElementById('is-vn-g').style.display = document.getElementById('is-calc').value !== 'vn' ? 'flex' : 'none';
+}
+function calcIS() {
+  const C = parseFloat(document.getElementById('is-c').value);
+  const t = parseFloat(document.getElementById('is-t').value) / 100;
+  const nRaw = parseFloat(document.getElementById('is-n').value);
+  const u = parseFloat(document.getElementById('is-u').value);
+  const calc = document.getElementById('is-calc').value;
+  const Vn = parseFloat(document.getElementById('is-vn').value);
+  const n = nRaw / u;
+  if (calc === 'vn') {
+    if (isNaN(C)||isNaN(t)||isNaN(n)) { setRes('is-res','⚠️ Données manquantes.'); return; }
+    const I = C * t * n;
+    setRes('is-res', `n = ${nRaw} / ${u} = ${n.toFixed(5)} ans<br>I = ${fmt(C)} × ${(t*100).toFixed(4)}% × ${n.toFixed(5)} = <strong>${fmt(I)} €</strong><br>Valeur acquise Vₙ = <span class="rval">${fmt(C+I)} €</span>`);
+  } else if (calc === 'c') {
+    if (isNaN(Vn)||isNaN(t)||isNaN(n)) { setRes('is-res','⚠️ Données manquantes.'); return; }
+    const Cres = Vn / (1 + t * n);
+    setRes('is-res', `C = ${fmt(Vn)} / (1 + ${(t*100).toFixed(4)}% × ${n.toFixed(5)}) = <span class="rval">${fmt(Cres)} €</span>`);
+  } else {
+    if (isNaN(C)||isNaN(Vn)||isNaN(n)) { setRes('is-res','⚠️ Données manquantes.'); return; }
+    const tRes = (Vn/C - 1) / n;
+    setRes('is-res', `t = (${fmt(Vn)}/${fmt(C)} – 1) / ${n.toFixed(5)} = <span class="rval">${(tRes*100).toFixed(4)}% par an</span>`);
+  }
+}
+
+function icToggle() {
+  document.getElementById('ic-vn-g').style.display = document.getElementById('ic-calc').value !== 'vn' ? 'flex' : 'none';
+}
+function calcIC() {
+  const C = parseFloat(document.getElementById('ic-c').value);
+  const tA = parseFloat(document.getElementById('ic-t').value) / 100;
+  const years = parseFloat(document.getElementById('ic-n').value);
+  const cap = parseInt(document.getElementById('ic-cap').value);
+  const calc = document.getElementById('ic-calc').value;
+  const Vn = parseFloat(document.getElementById('ic-vn').value);
+  const i = tA / cap;
+  const n = years * cap;
+  if (calc === 'vn') {
+    if (isNaN(C)||isNaN(tA)||isNaN(years)) { setRes('ic-res','⚠️ Données manquantes.'); return; }
+    const res = C * Math.pow(1+i, n);
+    setRes('ic-res', `i = ${(tA*100).toFixed(4)}% / ${cap} = ${(i*100).toFixed(4)}% par période | n = ${n.toFixed(3)} périodes<br>Vₙ = ${fmt(C)} × (1,${(i*10000).toFixed(0).padStart(4,'0')})^${n.toFixed(2)} = <span class="rval">${fmt(res)} €</span>`);
+  } else if (calc === 'c') {
+    if (isNaN(Vn)||isNaN(tA)||isNaN(years)) { setRes('ic-res','⚠️ Données manquantes.'); return; }
+    const res = Vn / Math.pow(1+i, n);
+    setRes('ic-res', `C = ${fmt(Vn)} / (1+${(i*100).toFixed(4)}%)^${n.toFixed(2)} = <span class="rval">${fmt(res)} €</span>`);
+  } else if (calc === 't') {
+    if (isNaN(C)||isNaN(Vn)||isNaN(years)) { setRes('ic-res','⚠️ Données manquantes.'); return; }
+    const ip = Math.pow(Vn/C, 1/n) - 1;
+    setRes('ic-res', `Taux par période = ${(ip*100).toFixed(4)}%<br>Taux annuel = <span class="rval">${(ip*cap*100).toFixed(4)}% par an</span>`);
+  } else {
+    if (isNaN(C)||isNaN(Vn)||isNaN(tA)) { setRes('ic-res','⚠️ Données manquantes.'); return; }
+    const nRes = Math.log(Vn/C) / Math.log(1+i);
+    setRes('ic-res', `n = ln(${fmt(Vn)}/${fmt(C)}) / ln(1+${(i*100).toFixed(4)}%) = ${nRes.toFixed(4)} périodes = <span class="rval">${(nRes/cap).toFixed(3)} ans</span>`);
+  }
+}
+
+function arToggle() {
+  document.getElementById('ar-a-g').style.display = document.getElementById('ar-calc').value === 'c' ? 'flex' : 'none';
+}
+function calcAR() {
+  const C = parseFloat(document.getElementById('ar-c').value);
+  const tA = parseFloat(document.getElementById('ar-t').value) / 100;
+  const years = parseFloat(document.getElementById('ar-n').value);
+  const per = parseInt(document.getElementById('ar-per').value);
+  const calc = document.getElementById('ar-calc').value;
+  const aKn = parseFloat(document.getElementById('ar-a').value);
+  const i = tA / per;
+  const n = years * per;
+  if (calc === 'a') {
+    if (isNaN(C)||isNaN(tA)||isNaN(years)) { setRes('ar-res','⚠️ Données manquantes.'); return; }
+    const a = C * i / (1 - Math.pow(1+i, -n));
+    const tot = a * n;
+    setRes('ar-res', `i = ${(tA*100).toFixed(4)}% / ${per} = ${(i*100).toFixed(4)}% par période | n = ${n} périodes<br>
+      Versement = <span class="rval">${fmt(a)} €</span> par période<br>
+      Total remboursé = ${fmt(tot)} € | Dont intérêts = ${fmt(tot-C)} €`);
+  } else {
+    if (isNaN(aKn)||isNaN(tA)||isNaN(years)) { setRes('ar-res','⚠️ Données manquantes.'); return; }
+    const Cres = aKn * (1 - Math.pow(1+i, -n)) / i;
+    setRes('ar-res', `Capital empruntable = <span class="rval">${fmt(Cres)} €</span><br>Total remboursé = ${fmt(aKn*n)} € | Dont intérêts = ${fmt(aKn*n - Cres)} €`);
+  }
+}
+
+function apToggle() {
+  document.getElementById('ap-vn-g').style.display = document.getElementById('ap-calc').value === 'a' ? 'flex' : 'none';
+}
+function calcAP() {
+  const a = parseFloat(document.getElementById('ap-a').value);
+  const tA = parseFloat(document.getElementById('ap-t').value) / 100;
+  const n = parseFloat(document.getElementById('ap-n').value);
+  const per = parseInt(document.getElementById('ap-per').value);
+  const calc = document.getElementById('ap-calc').value;
+  const vnKn = parseFloat(document.getElementById('ap-vn').value);
+  const i = tA / per;
+  if (calc === 'vn') {
+    if (isNaN(a)||isNaN(tA)||isNaN(n)) { setRes('ap-res','⚠️ Données manquantes.'); return; }
+    const vn = a * (Math.pow(1+i, n) - 1) / i;
+    setRes('ap-res', `i = ${(i*100).toFixed(4)}% par période<br>Vₙ = <span class="rval">${fmt(vn)} €</span><br>Total versé = ${fmt(a*n)} € | Intérêts capitalisés = ${fmt(vn - a*n)} €`);
+  } else {
+    if (isNaN(vnKn)||isNaN(tA)||isNaN(n)) { setRes('ap-res','⚠️ Données manquantes.'); return; }
+    const aRes = vnKn * i / (Math.pow(1+i, n) - 1);
+    setRes('ap-res', `Versement nécessaire = <span class="rval">${fmt(aRes)} € par période</span><br>Total versé = ${fmt(aRes*n)} € pour obtenir ${fmt(vnKn)} €`);
+  }
+}
+</script>
+</body>
+</html>
