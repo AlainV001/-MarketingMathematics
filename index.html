@@ -140,16 +140,37 @@ section>h2{font-size:1.5rem;font-weight:700;margin-bottom:6px;display:flex;align
 
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 
+.menu-btn{display:none;background:none;border:none;color:#fff;font-size:1.6rem;margin-right:10px;cursor:pointer;line-height:1;padding:4px}
+
+.overlay{display:none;position:fixed;inset:58px 0 0 0;background:rgba(0,0,0,.35);z-index:140}
+.overlay.show{display:block}
+
 @media(max-width:768px){
-  .sidebar{display:none}
+  .menu-btn{display:block}
+  .sidebar{position:fixed;top:58px;left:0;bottom:0;height:auto;z-index:150;
+    transform:translateX(-100%);transition:transform .2s ease;box-shadow:2px 0 12px rgba(0,0,0,.15)}
+  .sidebar.open{transform:translateX(0)}
   main{padding:14px}
   .g2,.calc-grid{grid-template-columns:1fr}
+  .schema{gap:4px}
+}
+
+@media print{
+  nav,.sidebar,.btn,.sol-btn,.rbox,.overlay{display:none!important}
+  .layout{padding-top:0}
+  main{max-width:none;padding:0}
+  section{display:block!important;page-break-after:always}
+  .xbody{display:block!important}
+  .sol{display:block!important}
+  .card,.hcard{box-shadow:none;border:1px solid var(--border)}
+  body{background:#fff;font-size:12px}
 }
 </style>
 </head>
 <body>
 
 <nav>
+  <button class="menu-btn" onclick="togMenu()" aria-label="Ouvrir le menu">☰</button>
   <span class="logo">📐</span>
   <div>
     <h1>Maths Financières — Marketing</h1>
@@ -158,19 +179,20 @@ section>h2{font-size:1.5rem;font-weight:700;margin-bottom:6px;display:flex;align
 </nav>
 
 <div class="layout">
-<aside class="sidebar">
+<aside class="sidebar" id="sidebar">
   <div class="grp">Navigation</div>
-  <a href="#" onclick="show('accueil')" id="nav-accueil" class="active">🏠 Accueil</a>
+  <a href="#accueil" id="nav-accueil" class="active">🏠 Accueil</a>
   <div class="grp">Pourcentages & Indices</div>
-  <a href="#" onclick="show('benefice')" id="nav-benefice">💰 Bénéfice & Marges</a>
-  <a href="#" onclick="show('tva')" id="nav-tva">🧾 TVA</a>
-  <a href="#" onclick="show('indices')" id="nav-indices">📈 Indices</a>
+  <a href="#benefice" id="nav-benefice">💰 Bénéfice & Marges</a>
+  <a href="#tva" id="nav-tva">🧾 TVA</a>
+  <a href="#indices" id="nav-indices">📈 Indices</a>
   <div class="grp">Mathématiques financières</div>
-  <a href="#" onclick="show('is')" id="nav-is">📊 Intérêts simples</a>
-  <a href="#" onclick="show('ic')" id="nav-ic">🔄 Intérêts composés</a>
-  <a href="#" onclick="show('ar')" id="nav-ar">🏦 Annuités — Remboursement</a>
-  <a href="#" onclick="show('ap')" id="nav-ap">💹 Annuités — Placement</a>
+  <a href="#is" id="nav-is">📊 Intérêts simples</a>
+  <a href="#ic" id="nav-ic">🔄 Intérêts composés</a>
+  <a href="#ar" id="nav-ar">🏦 Annuités — Remboursement</a>
+  <a href="#ap" id="nav-ap">💹 Annuités — Placement</a>
 </aside>
+<div class="overlay" id="overlay" onclick="togMenu(false)"></div>
 
 <main>
 
@@ -442,6 +464,54 @@ section>h2{font-size:1.5rem;font-weight:700;margin-bottom:6px;display:flex;align
     <button class="btn blue" onclick="calcTVA()">Calculer</button>
     <div class="rbox" id="tva-res"></div>
   </div>
+
+  <div class="card">
+    <h3>📝 Exercices</h3>
+    <div class="xcard">
+      <div class="xhead" onclick="tog(this)">Exercice 1 — Un pantalon à 45 € TVAC <span>▼</span></div>
+      <div class="xbody">
+        <p>Un pantalon est affiché à <strong>45 € TVAC</strong> (TVA 21%).</p>
+        <ol style="margin-top:8px;padding-left:18px;line-height:2"><li>Quel est le prix HTVA ?</li><li>Quel montant de TVA le client paie-t-il ?</li></ol>
+        <button class="sol-btn" onclick="togSol(this)">👁 Voir la solution détaillée</button>
+        <div class="sol">
+          <div class="sol-step">📌 On connaît le prix TVAC → HTVA = TVAC / (1 + t)</div>
+          <div class="sol-step">HTVA = 45 / 1,21 = <strong>37,19 €</strong></div>
+          <div class="sol-step" style="margin-top:8px">📌 TVA payée = TVAC – HTVA</div>
+          <div class="sol-step">TVA = 45 – 37,19 = <strong>7,81 €</strong></div>
+        </div>
+      </div>
+    </div>
+    <div class="xcard">
+      <div class="xhead" onclick="tog(this)">Exercice 2 — Fournitures revendues avec marge <span>▼</span></div>
+      <div class="xbody">
+        <p>Une entreprise achète des fournitures à <strong>120 € HTVA</strong> (TVA 21%). Elle les revend avec une marge de <strong>40% sur son prix d'achat</strong>.</p>
+        <ol style="padding-left:18px;line-height:2"><li>Quel est le prix de vente HTVA ?</li><li>Quel prix TVAC paie le client final ?</li></ol>
+        <div class="alert info" style="margin-top:8px">💡 La TVA que l'entreprise a payée à l'achat (120 € HTVA) n'entre pas dans le calcul de la marge — la marge se calcule toujours sur des montants HTVA.</div>
+        <button class="sol-btn" onclick="togSol(this)">👁 Voir la solution détaillée</button>
+        <div class="sol">
+          <div class="sol-step">📌 Marge sur PA → PV = PA × (1 + m<sub>PA</sub>)</div>
+          <div class="sol-step">PV HTVA = 120 × 1,40 = <strong>168 € HTVA</strong></div>
+          <div class="sol-step" style="margin-top:8px">📌 Ajouter la TVA pour le client final</div>
+          <div class="sol-step">TVAC = 168 × 1,21 = <strong>203,28 €</strong></div>
+        </div>
+      </div>
+    </div>
+    <div class="xcard">
+      <div class="xhead" onclick="tog(this)">Exercice 3 — Retrouver la marge à partir du prix TVAC <span>▼</span></div>
+      <div class="xbody">
+        <p>Un article est affiché à <strong>96,80 € TVAC</strong> (TVA 21%). Le commerçant l'a acheté <strong>60 € HTVA</strong>.</p>
+        <ol style="padding-left:18px;line-height:2"><li>Quelle est la marge sur PA ?</li><li>Quelle est la marge sur PV ?</li></ol>
+        <button class="sol-btn" onclick="togSol(this)">👁 Voir la solution détaillée</button>
+        <div class="sol">
+          <div class="sol-step">📌 <strong>Étape 1</strong> — Retirer la TVA pour retrouver le PV HTVA :<br>HTVA = 96,80 / 1,21 = <strong>80 € HTVA</strong></div>
+          <div class="sol-step" style="margin-top:8px">📌 <strong>Étape 2</strong> — Bénéfice : B = 80 – 60 = <strong>20 €</strong></div>
+          <div class="sol-step" style="margin-top:8px">📌 <strong>Étape 3</strong> — Marge sur PA = 20 / 60 × 100 = <strong>33,33%</strong></div>
+          <div class="sol-step">📌 Marge sur PV = 20 / 80 × 100 = <strong>25%</strong></div>
+          <div class="alert warn" style="margin-top:8px"><strong>⚠️ Piège :</strong> il fallait d'abord enlever la TVA avant de calculer la marge — la marge ne se calcule jamais sur un prix TVAC.</div>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- ===== INDICES ===== -->
@@ -490,6 +560,64 @@ section>h2{font-size:1.5rem;font-weight:700;margin-bottom:6px;display:flex;align
     </div>
   </div>
 
+  <div class="card">
+    <h3>Les indices base 100 — lire un tableau d'indices</h3>
+    <div class="concept">
+      <div class="ctitle">🧠 Le principe</div>
+      <p>Au lieu de suivre un prix en euros, on peut suivre son <strong>évolution</strong> avec un indice. On choisit une <strong>année de référence (année de base)</strong> à laquelle on donne la valeur <strong>100</strong>. Chaque autre année est ensuite exprimée par rapport à cette base.</p>
+    </div>
+    <div class="analogy">
+      <div class="atitle">🛒 Analogie</div>
+      <p>C'est comme mettre un compteur à zéro au départ d'une course. Si l'indice passe de 100 à 118, ça veut dire "+18% depuis le départ" — peu importe si le prix de départ était 10 € ou 10 000 €.</p>
+    </div>
+    <div class="fbox-title">Formule — calculer un indice</div>
+    <div class="fbox purple">$$I_{annee} = \frac{V_{annee}}{V_{base}} \times 100$$</div>
+    <div style="margin-top:14px;font-weight:700">Exemple de tableau — Indice des prix (base 100 en 2018)</div>
+    <table class="ctable" style="margin-top:8px">
+      <tr><th>Année</th><th>2018</th><th>2019</th><th>2020</th><th>2021</th><th>2022</th></tr>
+      <tr><td><strong>Indice</strong></td><td>100,0</td><td>102,1</td><td>104,5</td><td>109,8</td><td>118,3</td></tr>
+    </table>
+    <div class="alert info" style="margin-top:10px">Lire ce tableau : en 2022, les prix ont augmenté de <strong>18,3%</strong> par rapport à 2018 (l'année de base). En 2020, la hausse depuis 2018 n'était que de <strong>4,5%</strong>.</div>
+  </div>
+
+  <div class="card">
+    <h3>Passer d'un indice à un % d'évolution entre deux années quelconques</h3>
+    <div class="concept">
+      <div class="ctitle">🧠 Le problème</div>
+      <p>Le tableau donne toujours l'évolution <em>par rapport à l'année de base</em>. Mais si on te demande l'évolution entre <strong>deux années qui ne sont pas la base</strong> (ex: 2020 → 2022), il faut utiliser cette formule — <strong>ce n'est pas juste une soustraction des indices</strong> !</p>
+    </div>
+    <div class="fbox-title">Formule</div>
+    <div class="fbox purple">$$\text{Évolution}_{2020 \to 2022} = \frac{I_{2022} - I_{2020}}{I_{2020}} \times 100$$</div>
+    <div class="alert danger"><strong>🚨 Erreur classique :</strong> 118,3 – 104,5 = 13,8 n'est <strong>PAS</strong> le pourcentage d'évolution ! Il faut diviser par l'indice de départ (104,5), pas juste soustraire les indices.</div>
+    <div class="steps-box" style="margin-top:12px">
+      <div class="sb-title">🔢 Exemple — évolution 2020 → 2022</div>
+      <div class="step"><div class="snum">1</div><div>I₂₀₂₀ = 104,5 · I₂₀₂₂ = 118,3</div></div>
+      <div class="step"><div class="snum">2</div><div>Évolution = (118,3 – 104,5) / 104,5 × 100 = 13,8 / 104,5 × 100 = <strong class="wans">+13,21%</strong></div></div>
+      <div class="step"><div class="snum">3</div><div><strong>Interprétation :</strong> entre 2020 et 2022, les prix ont augmenté de 13,21% — pas de 13,8 points comme on pourrait le croire en soustrayant directement.</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Changer l'année de base (rebasage)</h3>
+    <div class="concept">
+      <div class="ctitle">🧠 Le principe</div>
+      <p>Parfois on veut "redémarrer le compteur" à une nouvelle année de référence, par exemple pour comparer plus facilement à partir d'aujourd'hui. On dit qu'on <strong>change la base</strong> de l'indice.</p>
+    </div>
+    <div class="fbox-title">Formule — nouvel indice avec nouvelle base</div>
+    <div class="fbox purple">$$I_{annee}^{nouvelle\ base} = \frac{I_{annee}}{I_{nouvelle\ base}} \times 100$$</div>
+    <div class="worked" style="margin-top:12px">
+      <div class="wtitle">📖 Exemple — rebaser en 2020</div>
+      <p>On veut le tableau précédent avec 2020 = 100 au lieu de 2018.</p>
+    </div>
+    <div class="steps-box">
+      <div class="sb-title">🔢 Résolution</div>
+      <div class="step"><div class="snum">1</div><div>Nouvelle base : I₂₀₂₀ = 104,5 devient 100</div></div>
+      <div class="step"><div class="snum">2</div><div>Pour chaque année, on divise par 104,5 et on multiplie par 100</div></div>
+      <div class="step"><div class="snum">3</div><div>2022 : I = 118,3 / 104,5 × 100 = <strong class="wans">113,21</strong></div></div>
+      <div class="step"><div class="snum">4</div><div>On retrouve bien la même évolution qu'avant : 113,21 – 100 = <strong>+13,21%</strong> entre 2020 et 2022 ✅</div></div>
+    </div>
+  </div>
+
   <div class="card" style="border-top:3px solid var(--purple)">
     <h3>🧮 Calculateur — Indices</h3>
     <div class="calc-grid">
@@ -525,6 +653,24 @@ section>h2{font-size:1.5rem;font-weight:700;margin-bottom:6px;display:flex;align
           <div class="sol-step">Évol. apparente = (1,889–1,381)/1,381 × 100 = <strong>+36,79%</strong></div>
           <div class="sol-step">Évol. réelle = 1,3679/1,325 – 1 = <strong>+3,24%</strong></div>
           <div class="sol-step"><strong>Commentaire :</strong> Malgré une hausse nominale de 37%, le prix de l'essence n'a presque pas augmenté en termes réels (seulement +3,2%). C'est l'inflation qui explique l'essentiel de la hausse apparente.</div>
+        </div>
+      </div>
+    </div>
+    <div class="xcard">
+      <div class="xhead" onclick="tog(this)">Exercice 3 — Lire et rebaser un tableau d'indices <span>▼</span></div>
+      <div class="xbody">
+        <p>Indice des prix (base 100 en 2018) : <strong>2018 = 100,0 · 2019 = 102,1 · 2020 = 104,5 · 2021 = 109,8 · 2022 = 118,3</strong></p>
+        <ol style="margin-top:8px;padding-left:18px;line-height:2">
+          <li>Quelle est l'évolution des prix entre 2018 et 2021 ?</li>
+          <li>Quelle est l'évolution des prix entre 2019 et 2022 ?</li>
+          <li>Rebasez l'indice de 2022 avec 2019 comme nouvelle année de base.</li>
+        </ol>
+        <button class="sol-btn" onclick="togSol(this)">👁 Voir la solution détaillée</button>
+        <div class="sol">
+          <div class="sol-step">📌 <strong>a)</strong> 2018 est l'année de base (I=100) → on lit directement l'indice de 2021 : <strong>+9,8%</strong></div>
+          <div class="sol-step" style="margin-top:8px">📌 <strong>b)</strong> Ni 2019 ni 2022 ne sont la base → on utilise la formule d'évolution entre deux indices :<br>Évolution = (118,3 – 102,1) / 102,1 × 100 = 16,2 / 102,1 × 100 = <strong>+15,87%</strong></div>
+          <div class="sol-step" style="margin-top:8px">📌 <strong>c)</strong> Rebasage : I₂₀₂₂ᵈᵃⁿˢ ᵇᵃˢᵉ ²⁰¹⁹ = I₂₀₂₂ / I₂₀₁₉ × 100 = 118,3 / 102,1 × 100 = <strong>115,87</strong></div>
+          <div class="alert info" style="margin-top:8px">Remarque : 115,87 – 100 = 15,87% — on retrouve exactement le résultat de la question b). Rebaser ne change pas la réalité économique, seulement le point de comparaison.</div>
         </div>
       </div>
     </div>
@@ -845,16 +991,34 @@ section>h2{font-size:1.5rem;font-weight:700;margin-bottom:6px;display:flex;align
     <div class="rbox" id="ar-res"></div>
   </div>
 
+  <div class="card" style="border-top:3px solid var(--rose)">
+    <h3>📅 Générateur — Tableau d'amortissement</h3>
+    <div class="concept">
+      <div class="ctitle">🧠 Le principe</div>
+      <p>Chaque annuité paie d'abord les <strong>intérêts</strong> sur ce qu'il reste à devoir, et le reste rembourse le <strong>capital</strong>. Comme le capital restant dû diminue à chaque période, la part d'intérêts diminue aussi — et la part de capital remboursé augmente.</p>
+    </div>
+    <div class="legend" style="margin-bottom:6px">
+      <div class="li"><span class="badge rose">Intérêts</span> = Capital restant dû × i</div>
+      <div class="li"><span class="badge rose">Capital remboursé</span> = Annuité − Intérêts</div>
+    </div>
+    <p class="lead" style="margin-bottom:10px">Renseigne le <strong>Capital</strong>, le <strong>Taux annuel</strong>, la <strong>Durée</strong> et la <strong>Périodicité</strong> dans le calculateur ci-dessus, puis clique ci-dessous pour générer le détail période par période.</p>
+    <button class="btn rose" onclick="genTableauAmort()">Générer le tableau</button>
+    <div id="amort-table-wrap" style="margin-top:14px;max-height:420px;overflow-y:auto;overflow-x:auto;font-size:.85rem"></div>
+  </div>
+
   <div class="card">
     <h3>📝 Exercices</h3>
     <div class="xcard">
       <div class="xhead" onclick="tog(this)">Exercice 1 — Tableau d'amortissement 37 184 € / 6,55% / 5 ans <span>▼</span></div>
       <div class="xbody">
-        <p>Emprunt de <strong>37 184 €</strong> à <strong>6,55%/an</strong>, remboursement par <strong>annuités constantes</strong> sur <strong>5 ans</strong>. Calculez l'annuité.</p>
+        <p>Emprunt de <strong>37 184 €</strong> à <strong>6,55%/an</strong>, remboursement par <strong>annuités constantes</strong> sur <strong>5 ans</strong>. Calculez l'annuité, puis les 2 premières lignes du tableau d'amortissement.</p>
         <button class="sol-btn" onclick="togSol(this)">👁 Voir la solution détaillée</button>
         <div class="sol">
           <div class="sol-step">i = 6,55% = 0,0655 (annuel) | n = 5 ans</div>
           <div class="sol-step">a = 37 184 × 0,0655 / (1 – (1,0655)⁻⁵) = 2 435,55 / 0,27215 = <strong>8 948,49 €/an</strong></div>
+          <div class="sol-step" style="margin-top:8px">📌 <strong>Année 1</strong> : intérêts = 37 184 × 0,0655 = 2 435,55 € → capital remboursé = 8 948,49 – 2 435,55 = <strong>6 512,94 €</strong> → capital restant dû = 37 184 – 6 512,94 = <strong>30 671,06 €</strong></div>
+          <div class="sol-step">📌 <strong>Année 2</strong> : intérêts = 30 671,06 × 0,0655 = 2 008,95 € → capital remboursé = 8 948,49 – 2 008,95 = <strong>6 939,54 €</strong> → capital restant dû = 30 671,06 – 6 939,54 = <strong>23 731,52 €</strong></div>
+          <div class="alert info" style="margin-top:8px">👉 Utilise le générateur de tableau ci-dessus (avec ces mêmes valeurs) pour vérifier et voir les 5 années complètes.</div>
         </div>
       </div>
     </div>
@@ -994,15 +1158,36 @@ section>h2{font-size:1.5rem;font-weight:700;margin-bottom:6px;display:flex;align
 </div>
 
 <script>
-function show(id) {
+function render(id) {
+  if (!document.getElementById(id)) id = 'accueil';
   document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
   document.querySelectorAll('.sidebar a').forEach(a => a.classList.remove('active'));
-  const sec = document.getElementById(id);
-  if (sec) sec.classList.add('active');
+  document.getElementById(id).classList.add('active');
   const nav = document.getElementById('nav-' + id);
   if (nav) nav.classList.add('active');
+  togMenu(false);
   window.scrollTo(0, 0);
 }
+function show(id) {
+  if (location.hash === '#' + id) render(id);
+  else location.hash = id;
+}
+window.addEventListener('hashchange', () => render(location.hash.slice(1)));
+function togMenu(force) {
+  const open = typeof force === 'boolean' ? force : !document.getElementById('sidebar').classList.contains('open');
+  document.getElementById('sidebar').classList.toggle('open', open);
+  document.getElementById('overlay').classList.toggle('show', open);
+}
+document.addEventListener('DOMContentLoaded', () => {
+  if (location.hash) render(location.hash.slice(1));
+  document.querySelectorAll('.sidebar a').forEach(a => a.addEventListener('click', () => togMenu(false)));
+  // Touche Entrée dans un calculateur = cliquer sur son bouton "Calculer"
+  document.querySelectorAll('.calc-grid input').forEach(inp => {
+    inp.addEventListener('keydown', e => {
+      if (e.key === 'Enter') inp.closest('.card').querySelector('.btn').click();
+    });
+  });
+});
 function tog(h) {
   const b = h.nextElementSibling;
   b.style.display = b.style.display === 'block' ? 'none' : 'block';
@@ -1034,6 +1219,7 @@ function calcMarge() {
         Bénéfice = ${fmt(b)} € | Marge sur PV équivalente = ${(b/pv*100).toFixed(2)}%<br>
         Prix TVAC 21% = <span class="rval">${fmt(pv*1.21)} €</span>`);
     } else {
+      if (pct >= 1) { setRes('m-res', '⚠️ Une marge sur PV doit être inférieure à 100% (le bénéfice ne peut pas dépasser le prix de vente).'); return; }
       pv = pa / (1 - pct); b = pv - pa;
       setRes('m-res', `<strong>Formule :</strong> PV = PA / (1 – m<sub>PV</sub>) = ${fmt(pa)} / ${(1-pct).toFixed(4)}<br>
         PV HTVA = <span class="rval">${fmt(pv)} €</span><br>
@@ -1133,6 +1319,7 @@ function calcIC() {
     setRes('ic-res', `Taux par période = ${(ip*100).toFixed(4)}%<br>Taux annuel = <span class="rval">${(ip*cap*100).toFixed(4)}% par an</span>`);
   } else {
     if (isNaN(C)||isNaN(Vn)||isNaN(tA)) { setRes('ic-res','⚠️ Données manquantes.'); return; }
+    if (i <= 0) { setRes('ic-res','⚠️ Le taux doit être supérieur à 0% pour calculer une durée.'); return; }
     const nRes = Math.log(Vn/C) / Math.log(1+i);
     setRes('ic-res', `n = ln(${fmt(Vn)}/${fmt(C)}) / ln(1+${(i*100).toFixed(4)}%) = ${nRes.toFixed(4)} périodes = <span class="rval">${(nRes/cap).toFixed(3)} ans</span>`);
   }
@@ -1152,16 +1339,46 @@ function calcAR() {
   const n = years * per;
   if (calc === 'a') {
     if (isNaN(C)||isNaN(tA)||isNaN(years)) { setRes('ar-res','⚠️ Données manquantes.'); return; }
-    const a = C * i / (1 - Math.pow(1+i, -n));
+    const a = i === 0 ? C / n : C * i / (1 - Math.pow(1+i, -n));
     const tot = a * n;
     setRes('ar-res', `i = ${(tA*100).toFixed(4)}% / ${per} = ${(i*100).toFixed(4)}% par période | n = ${n} périodes<br>
       Versement = <span class="rval">${fmt(a)} €</span> par période<br>
       Total remboursé = ${fmt(tot)} € | Dont intérêts = ${fmt(tot-C)} €`);
   } else {
     if (isNaN(aKn)||isNaN(tA)||isNaN(years)) { setRes('ar-res','⚠️ Données manquantes.'); return; }
-    const Cres = aKn * (1 - Math.pow(1+i, -n)) / i;
+    const Cres = i === 0 ? aKn * n : aKn * (1 - Math.pow(1+i, -n)) / i;
     setRes('ar-res', `Capital empruntable = <span class="rval">${fmt(Cres)} €</span><br>Total remboursé = ${fmt(aKn*n)} € | Dont intérêts = ${fmt(aKn*n - Cres)} €`);
   }
+}
+
+function genTableauAmort() {
+  const wrap = document.getElementById('amort-table-wrap');
+  const C = parseFloat(document.getElementById('ar-c').value);
+  const tA = parseFloat(document.getElementById('ar-t').value) / 100;
+  const years = parseFloat(document.getElementById('ar-n').value);
+  const per = parseInt(document.getElementById('ar-per').value);
+  if (isNaN(C) || isNaN(tA) || isNaN(years)) {
+    wrap.innerHTML = '⚠️ Renseigne le Capital, le Taux annuel et la Durée dans le calculateur ci-dessus.';
+    return;
+  }
+  const i = tA / per;
+  const n = Math.round(years * per);
+  if (n <= 0) { wrap.innerHTML = '⚠️ Durée invalide.'; return; }
+  if (n > 600) { wrap.innerHTML = '⚠️ Trop de périodes pour un affichage détaillé (max 600). Réduis la durée ou augmente la périodicité.'; return; }
+  const a = i === 0 ? C / n : C * i / (1 - Math.pow(1 + i, -n));
+  let bal = C;
+  let rows = '';
+  for (let k = 1; k <= n; k++) {
+    const interest = bal * i;
+    const principal = a - interest;
+    const newBal = Math.max(bal - principal, 0);
+    rows += `<tr><td>${k}</td><td>${fmt(bal)}</td><td>${fmt(interest)}</td><td>${fmt(principal)}</td><td>${fmt(a)}</td><td>${fmt(newBal)}</td></tr>`;
+    bal = newBal;
+  }
+  wrap.innerHTML = `<table class="ctable">
+    <tr><th>Période</th><th>Capital restant dû (début)</th><th>Intérêts</th><th>Capital remboursé</th><th>Annuité</th><th>Capital restant dû (fin)</th></tr>
+    ${rows}
+  </table>`;
 }
 
 function apToggle() {
@@ -1177,11 +1394,11 @@ function calcAP() {
   const i = tA / per;
   if (calc === 'vn') {
     if (isNaN(a)||isNaN(tA)||isNaN(n)) { setRes('ap-res','⚠️ Données manquantes.'); return; }
-    const vn = a * (Math.pow(1+i, n) - 1) / i;
+    const vn = i === 0 ? a * n : a * (Math.pow(1+i, n) - 1) / i;
     setRes('ap-res', `i = ${(i*100).toFixed(4)}% par période<br>Vₙ = <span class="rval">${fmt(vn)} €</span><br>Total versé = ${fmt(a*n)} € | Intérêts capitalisés = ${fmt(vn - a*n)} €`);
   } else {
     if (isNaN(vnKn)||isNaN(tA)||isNaN(n)) { setRes('ap-res','⚠️ Données manquantes.'); return; }
-    const aRes = vnKn * i / (Math.pow(1+i, n) - 1);
+    const aRes = i === 0 ? vnKn / n : vnKn * i / (Math.pow(1+i, n) - 1);
     setRes('ap-res', `Versement nécessaire = <span class="rval">${fmt(aRes)} € par période</span><br>Total versé = ${fmt(aRes*n)} € pour obtenir ${fmt(vnKn)} €`);
   }
 }
